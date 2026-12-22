@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="1210" viewBox="0 0 1210 1210"><rect width="1210" height="1210" fill="#F5F5F7"/><g transform="translate(75.0 0)"><rect width="1060" height="1210" fill="#F5F5F7"/><svg x="40" y="40" width="300" height="300" viewBox="0 0 1024 1024"><defs><linearGradient id="s0bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#16362A"/><stop offset="1" stop-color="#08140F"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="230" fill="url(#s0bg)"/><defs>
+<linearGradient id="s0fruit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6BE39A"/><stop offset="1" stop-color="#1F8A4C"/></linearGradient>
+<clipPath id="s0clip"><path d="M512 250 C 455 250, 430 300, 425 360 C 420 430, 300 500, 270 610 C 235 740, 350 850, 512 850 C 674 850, 789 740, 754 610 C 724 500, 604 430, 599 360 C 594 300, 569 250, 512 250 Z"/></clipPath>
+<mask id="s0bitemask"><rect width="1024" height="1024" fill="white"/>
+<circle cx="770" cy="560" r="88" fill="black"/><circle cx="745" cy="690" r="80" fill="black"/></mask>
+</defs>
+<path d="M512 255 C 505 205, 520 165, 555 140" stroke="#6B4A2B" stroke-width="26" fill="none" stroke-linecap="round"/>
+<path d="M535 200 C 590 130, 680 130, 710 160 C 670 220, 590 235, 535 200 Z" fill="#4CD68A"/>
+<path d="M512 250 C 455 250, 430 300, 425 360 C 420 430, 300 500, 270 610 C 235 740, 350 850, 512 850 C 674 850, 789 740, 754 610 C 724 500, 604 430, 599 360 C 594 300, 569 250, 512 250 Z" fill="url(#s0fruit)" mask="url(#s0bitemask)"/>
+<g clip-path="url(#s0clip)">
+<circle cx="770" cy="560" r="88" fill="white" fill-opacity="0.10"/><circle cx="745" cy="690" r="80" fill="white" fill-opacity="0.10"/>
+<circle cx="770" cy="560" r="88" fill="none" stroke="white" stroke-width="14" stroke-dasharray="26 22" stroke-linecap="round"/>
+<circle cx="745" cy="690" r="80" fill="none" stroke="white" stroke-width="14" stroke-dasharray="26 22" stroke-linecap="round"/>
+</g>
+<ellipse cx="380" cy="640" rx="50" ry="95" fill="white" fill-opacity="0.22" transform="rotate(20 360 430)"/></svg><text x="190.0" y="374" font-family="-apple-system, Helvetica" font-size="22" font-weight="600" text-anchor="middle" fill="#1D1D1F">1 · The Unbitten Bite (pear)</text><svg x="380" y="40" width="300" height="300" viewBox="0 0 1024 1024"><defs><linearGradient id="s1bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#16362A"/><stop offset="1" stop-color="#08140F"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="230" fill="url(#s1bg)"/><defs>
+<linearGradient id="s1fruit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6BE39A"/><stop offset="1" stop-color="#1F8A4C"/></linearGradient>
+<clipPath id="s1clip"><path d="M512 250 C 455 250, 430 300, 425 360 C 420 430, 300 500, 270 610 C 235 740, 350 850, 512 850 C 674 850, 789 740, 754 610 C 724 500, 604 430, 599 360 C 594 300, 569 250, 512 250 Z"/></clipPath>
+<mask id="s1bitemask"><rect width="1024" height="1024" fill="white"/>
+<circle cx="770" cy="560" r="88" fill="black"/><circle cx="745" cy="690" r="80" fill="black"/></mask>
+</defs>
+<path d="M512 255 C 505 205, 520 165, 555 140" stroke="#6B4A2B" stroke-width="26" fill="none" stroke-linecap="round"/>
+<path d="M535 200 C 590 130, 680 130, 710 160 C 670 220, 590 235, 535 200 Z" fill="#4CD68A"/>
+<path d="M512 250 C 455 250, 430 300, 425 360 C 420 430, 300 500, 270 610 C 235 740, 350 850, 512 850 C 674 850, 789 740, 754 610 C 724 500, 604 430, 599 360 C 594 300, 569 250, 512 250 Z" fill="url(#s1fruit)" mask="url(#s1bitemask)"/>
+<g clip-path="url(#s1clip)">
+<circle cx="770" cy="560" r="88" fill="white" fill-opacity="0.10"/><circle cx="745" cy="690" r="80" fill="white" fill-opacity="0.10"/>
+<circle cx="770" cy="560" r="88" fill="none" stroke="white" stroke-width="14" stroke-dasharray="26 22" stroke-linecap="round"/>
+<circle cx="745" cy="690" r="80" fill="none" stroke="white" stroke-width="14" stroke-dasharray="26 22" stroke-linecap="round"/>
+</g>
+<ellipse cx="380" cy="640" rx="50" ry="95" fill="white" fill-opacity="0.22" transform="rotate(20 360 430)"/><path d="M620 510 L620 440 L690 440" stroke="#FFFFFF" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M890 510 L890 440 L820 440" stroke="#FFFFFF" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M620 740 L620 810 L690 810" stroke="#FFFFFF" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M890 740 L890 810 L820 810" stroke="#FFFFFF" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><text x="530.0" y="374" font-family="-apple-system, Helvetica" font-size="22" font-weight="600" text-anchor="middle" fill="#1D1D1F">1b · Bite + focus brackets</text><svg x="720" y="40" width="300" height="300" viewBox="0 0 1024 1024"><defs><linearGradient id="s2bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFF6E6"/><stop offset="1" stop-color="#F2DDB8"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="230" fill="url(#s2bg)"/><defs><linearGradient id="s2steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B7C1BD"/></linearGradient>
+<radialGradient id="s2iris"><stop offset="0" stop-color="#4CD68A"/><stop offset="1" stop-color="#1F6B3C"/></radialGradient></defs>
+<g transform="rotate(-35 512 512)">
+<path d="M496 560 L470 900 Q 512 960 554 900 L528 560 Z" fill="url(#s2steel)" stroke="#8A948F" stroke-width="6"/>
+<ellipse cx="512" cy="360" rx="170" ry="240" fill="url(#s2steel)" stroke="#8A948F" stroke-width="8"/>
+<ellipse cx="512" cy="370" rx="140" ry="200" fill="#EEF2F0"/>
+<path d="M392 370 Q 512 260 632 370 Q 512 480 392 370 Z" fill="white" stroke="#2B3A33" stroke-width="10" stroke-linejoin="round"/>
+<circle cx="512" cy="370" r="68" fill="url(#s2iris)"/>
+<circle cx="512" cy="370" r="30" fill="#0C1A13"/>
+<circle cx="530" cy="350" r="13" fill="white"/>
+<path d="M392 370 Q 512 260 632 370" fill="none" stroke="#2B3A33" stroke-width="16" stroke-linecap="round"/>
+</g></svg><text x="870.0" y="374" font-family="-apple-system, Helvetica" font-size="22" font-weight="600" text-anchor="middle" fill="#1D1D1F">2 · The Seeing Spoon</text><svg x="40" y="430" width="300" height="300" viewBox="0 0 1024 1024"><defs><linearGradient id="s3bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1F8A4C"/><stop offset="1" stop-color="#0E4D2A"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="230" fill="url(#s3bg)"/><path d="M230 400 L230 230 L400 230" stroke="white" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M264 400 L264 264 L400 264" stroke="white" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8200000000000001"/><path d="M298 400 L298 298 L400 298" stroke="white" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.64"/><path d="M794 400 L794 230 L624 230" stroke="white" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M760 400 L760 264 L624 264" stroke="white" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8200000000000001"/><path d="M726 400 L726 298 L624 298" stroke="white" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.64"/><path d="M230 624 L230 794 L400 794" stroke="white" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M264 624 L264 760 L400 760" stroke="white" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8200000000000001"/><path d="M298 624 L298 726 L400 726" stroke="white" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.64"/><path d="M794 624 L794 794 L624 794" stroke="white" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M760 624 L760 760 L624 760" stroke="white" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8200000000000001"/><path d="M726 624 L726 726 L624 726" stroke="white" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.64"/><defs><radialGradient id="s3pea" cx="0.35" cy="0.35"><stop offset="0" stop-color="#D9FFB0"/><stop offset="1" stop-color="#7BC043"/></radialGradient></defs>
+<circle cx="512" cy="512" r="120" fill="url(#s3pea)"/><circle cx="470" cy="470" r="30" fill="white" fill-opacity="0.6"/></svg><text x="190.0" y="764" font-family="-apple-system, Helvetica" font-size="22" font-weight="600" text-anchor="middle" fill="#1D1D1F">3 · Fork Viewfinder</text><svg x="380" y="430" width="300" height="300" viewBox="0 0 1024 1024"><defs><linearGradient id="s4bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2FA862"/><stop offset="1" stop-color="#16663A"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="230" fill="url(#s4bg)"/><circle cx="512" cy="512" r="250" fill="#FFF8EC"/>
+<circle cx="512" cy="512" r="185" fill="none" stroke="#E6D9C2" stroke-width="12"/>
+<circle cx="512" cy="512" r="60" fill="#F3B04A"/><path d="M490 470 Q 512 440 534 470" stroke="#3E8E41" stroke-width="12" fill="none" stroke-linecap="round"/>
+<circle cx="512" cy="170" r="48" fill="white"/>
+<path d="M854 470 L900 556 L808 556 Z" fill="white" transform="translate(0 -32)"/>
+<rect x="465" y="808" width="94" height="94" rx="12" fill="white"/>
+<rect x="128" y="465" width="86" height="86" rx="10" fill="white" transform="rotate(45 171 508)"/></svg><text x="530.0" y="764" font-family="-apple-system, Helvetica" font-size="22" font-weight="600" text-anchor="middle" fill="#1D1D1F">4 · Table from Above</text><svg x="720" y="430" width="300" height="300" viewBox="0 0 1024 1024"><defs><linearGradient id="s5bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#14213D"/><stop offset="1" stop-color="#070B16"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="230" fill="url(#s5bg)"/><defs><linearGradient id="s5moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FF0B4"/><stop offset="1" stop-color="#1F8A4C"/></linearGradient>
+<mask id="s5cut"><rect width="1024" height="1024" fill="white"/><circle cx="640" cy="430" r="250" fill="black"/></mask></defs>
+<circle cx="490" cy="540" r="300" fill="url(#s5moon)" mask="url(#s5cut)"/>
+<path d="M742 640 L760 700 L820 718 L760 736 L742 796 L724 736 L664 718 L724 700 Z" fill="#FFF3C4" transform="translate(-40 -110)"/>
+<circle cx="770" cy="260" r="10" fill="white" fill-opacity="0.7"/><circle cx="300" cy="230" r="7" fill="white" fill-opacity="0.5"/></svg><text x="870.0" y="764" font-family="-apple-system, Helvetica" font-size="22" font-weight="600" text-anchor="middle" fill="#1D1D1F">5 · Crescent foretaste</text><svg x="40" y="820" width="300" height="300" viewBox="0 0 1024 1024"><defs><linearGradient id="s6bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#EFE3CC"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="230" fill="url(#s6bg)"/><defs><linearGradient id="s6leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5FDB93"/><stop offset="1" stop-color="#16733E"/></linearGradient></defs>
+<g transform="rotate(-35 512 512)">
+<path d="M512 140 C 760 300, 760 700, 512 880 C 264 700, 264 300, 512 140 Z" fill="url(#s6leaf)"/>
+<line x1="512" y1="190" x2="512" y2="940" stroke="#E9FFF1" stroke-width="14" stroke-linecap="round"/><path d="M512 360 Q 602 310 687 260" stroke="#E9FFF1" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="14 10 30 10"/><path d="M512 360 Q 422 310 337 260" stroke="#E9FFF1" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="14 10 30 10"/><path d="M512 460 Q 602 410 687 360" stroke="#E9FFF1" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="14 10 30 10"/><path d="M512 460 Q 422 410 337 360" stroke="#E9FFF1" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="14 10 30 10"/><path d="M512 560 Q 602 510 687 460" stroke="#FFD23F" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="none"/><path d="M512 560 Q 422 510 337 460" stroke="#E9FFF1" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="16 12 6 12"/><path d="M512 660 Q 602 610 687 560" stroke="#E9FFF1" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="14 10 30 10"/><path d="M512 660 Q 422 610 337 560" stroke="#E9FFF1" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="14 10 30 10"/><path d="M512 760 Q 602 710 687 660" stroke="#E9FFF1" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="14 10 30 10"/><path d="M512 760 Q 422 710 337 660" stroke="#E9FFF1" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="14 10 30 10"/></g></svg><text x="190.0" y="1154" font-family="-apple-system, Helvetica" font-size="22" font-weight="600" text-anchor="middle" fill="#1D1D1F">6 · Label Leaf</text><svg x="380" y="820" width="300" height="300" viewBox="0 0 1024 1024"><defs><linearGradient id="s7bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1F8A4C"/><stop offset="1" stop-color="#0E4D2A"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="230" fill="url(#s7bg)"/><defs><mask id="s7bite"><rect width="1024" height="1024" fill="white"/>
+<circle cx="760" cy="250" r="58" fill="black"/><circle cx="745" cy="335" r="48" fill="black"/></mask></defs>
+<g fill="#FFF8EC" mask="url(#s7bite)">
+<rect x="330" y="230" width="110" height="580" rx="55"/>
+<rect x="330" y="230" width="460" height="100" rx="50"/>
+<rect x="330" y="455" width="330" height="90" rx="45"/>
+</g>
+<circle cx="760" cy="250" r="58" fill="none" stroke="#FFF8EC" stroke-opacity="0.45" stroke-width="8" stroke-dasharray="14 12"/></svg><text x="530.0" y="1154" font-family="-apple-system, Helvetica" font-size="22" font-weight="600" text-anchor="middle" fill="#1D1D1F">7 · Fork “F”</text><svg x="720" y="820" width="300" height="300" viewBox="0 0 1024 1024"><defs><linearGradient id="s8bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2FA862"/><stop offset="1" stop-color="#16663A"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="230" fill="url(#s8bg)"/><defs><mask id="s8bite"><rect width="1024" height="1024" fill="white"/>
+<circle cx="810" cy="250" r="80" fill="black"/><circle cx="830" cy="370" r="66" fill="black"/></mask></defs>
+<path d="M260 230 H764 A70 70 0 0 1 834 300 V620 A70 70 0 0 1 764 690 H470 L330 810 L360 690 H260 A70 70 0 0 1 190 620 V300 A70 70 0 0 1 260 230 Z" fill="#FFF8EC" mask="url(#s8bite)"/>
+<rect x="270" y="340" width="380" height="40" rx="20" fill="#1F8A4C"/>
+<rect x="270" y="430" width="300" height="40" rx="20" fill="#1F8A4C" fill-opacity="0.7"/>
+<rect x="270" y="520" width="340" height="40" rx="20" fill="#1F8A4C" fill-opacity="0.5"/></svg><text x="870.0" y="1154" font-family="-apple-system, Helvetica" font-size="22" font-weight="600" text-anchor="middle" fill="#1D1D1F">8 · Speech Bubble Bite</text></g></svg>

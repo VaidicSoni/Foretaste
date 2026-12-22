@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="c1bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#16362A"/><stop offset="1" stop-color="#08140F"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="230" fill="url(#c1bg)"/><defs>
+<linearGradient id="c1fruit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6BE39A"/><stop offset="1" stop-color="#1F8A4C"/></linearGradient>
+<clipPath id="c1clip"><path d="M512 250 C 455 250, 430 300, 425 360 C 420 430, 300 500, 270 610 C 235 740, 350 850, 512 850 C 674 850, 789 740, 754 610 C 724 500, 604 430, 599 360 C 594 300, 569 250, 512 250 Z"/></clipPath>
+<mask id="c1bitemask"><rect width="1024" height="1024" fill="white"/>
+<circle cx="770" cy="560" r="88" fill="black"/><circle cx="745" cy="690" r="80" fill="black"/></mask>
+</defs>
+<path d="M512 255 C 505 205, 520 165, 555 140" stroke="#6B4A2B" stroke-width="26" fill="none" stroke-linecap="round"/>
+<path d="M535 200 C 590 130, 680 130, 710 160 C 670 220, 590 235, 535 200 Z" fill="#4CD68A"/>
+<path d="M512 250 C 455 250, 430 300, 425 360 C 420 430, 300 500, 270 610 C 235 740, 350 850, 512 850 C 674 850, 789 740, 754 610 C 724 500, 604 430, 599 360 C 594 300, 569 250, 512 250 Z" fill="url(#c1fruit)" mask="url(#c1bitemask)"/>
+<g clip-path="url(#c1clip)">
+<circle cx="770" cy="560" r="88" fill="white" fill-opacity="0.10"/><circle cx="745" cy="690" r="80" fill="white" fill-opacity="0.10"/>
+<circle cx="770" cy="560" r="88" fill="none" stroke="white" stroke-width="14" stroke-dasharray="26 22" stroke-linecap="round"/>
+<circle cx="745" cy="690" r="80" fill="none" stroke="white" stroke-width="14" stroke-dasharray="26 22" stroke-linecap="round"/>
+</g>
+<ellipse cx="380" cy="640" rx="50" ry="95" fill="white" fill-opacity="0.22" transform="rotate(20 360 430)"/></svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="c2bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFF6E6"/><stop offset="1" stop-color="#F2DDB8"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="230" fill="url(#c2bg)"/><defs><linearGradient id="c2steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B7C1BD"/></linearGradient>
+<radialGradient id="c2iris"><stop offset="0" stop-color="#4CD68A"/><stop offset="1" stop-color="#1F6B3C"/></radialGradient></defs>
+<g transform="rotate(-35 512 512)">
+<path d="M496 560 L470 900 Q 512 960 554 900 L528 560 Z" fill="url(#c2steel)" stroke="#8A948F" stroke-width="6"/>
+<ellipse cx="512" cy="360" rx="170" ry="240" fill="url(#c2steel)" stroke="#8A948F" stroke-width="8"/>
+<ellipse cx="512" cy="370" rx="140" ry="200" fill="#EEF2F0"/>
+<path d="M392 370 Q 512 260 632 370 Q 512 480 392 370 Z" fill="white" stroke="#2B3A33" stroke-width="10" stroke-linejoin="round"/>
+<circle cx="512" cy="370" r="68" fill="url(#c2iris)"/>
+<circle cx="512" cy="370" r="30" fill="#0C1A13"/>
+<circle cx="530" cy="350" r="13" fill="white"/>
+<path d="M392 370 Q 512 260 632 370" fill="none" stroke="#2B3A33" stroke-width="16" stroke-linecap="round"/>
+</g></svg>

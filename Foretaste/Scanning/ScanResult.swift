@@ -1,0 +1,40 @@
+import CoreGraphics
+import Foundation
+
+/// Everything from one scan: the photo, what was read, and the verdicts.
+nonisolated struct ScanResult: Identifiable, Hashable, Sendable {
+    /// How the label was read, shown to the user for transparency.
+    nonisolated enum ReadMethod: String, Sendable {
+        case appleIntelligence
+        case textRecognition
+        case dishGuess
+
+        var title: String {
+            switch self {
+            case .appleIntelligence: "Read with Apple Intelligence, checked against the label text"
+            case .textRecognition: "Read with on-device text recognition"
+            case .dishGuess: "No label found — typical ingredients for this food"
+            }
+        }
+
+        var symbolName: String {
+            switch self {
+            case .appleIntelligence: "apple.intelligence"
+            case .textRecognition: "text.viewfinder"
+            case .dishGuess: "fork.knife"
+            }
+        }
+    }
+
+    let id = UUID()
+    var image: CGImage
+    var ocr: OCRResult
+    var assessment: SafetyAssessment
+    var readMethod: ReadMethod
+    var date = Date()
+
+    // Each scan is unique, so identity is enough for navigation; comparing
+    // whole images would be slow and pointless.
+    static func == (lhs: ScanResult, rhs: ScanResult) -> Bool { lhs.id == rhs.id }
+    func hash(into hasher: inout Hasher) { hasher.combine(id) }
+}

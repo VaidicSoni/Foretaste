@@ -1,0 +1,23 @@
+{
+  "dishes": [
+    { "id": "cookie", "name": "Cookie", "labels": ["cookie", "biscuit", "shortbread", "macaron"], "likely": ["wheat flour", "butter", "egg", "sugar"], "possible": ["tree nuts", "milk chocolate"] },
+    { "id": "cake", "name": "Cake", "labels": ["cake", "cupcake", "cheesecake", "brownie", "birthday_cake", "dessert"], "likely": ["wheat flour", "egg", "butter", "sugar", "milk"], "possible": ["tree nuts", "soy lecithin"] },
+    { "id": "bread", "name": "Bread", "labels": ["bread", "baguette", "loaf", "bagel", "toast", "bun"], "likely": ["wheat flour", "yeast", "salt", "water"], "possible": ["milk", "egg", "sesame seeds", "soy flour"] },
+    { "id": "pastry", "name": "Pastry", "labels": ["croissant", "pastry", "danish", "pie", "tart", "baked_goods"], "likely": ["wheat flour", "butter", "sugar", "egg"], "possible": ["almonds", "hazelnuts", "milk"] },
+    { "id": "muffin", "name": "Muffin", "labels": ["muffin", "scone"], "likely": ["wheat flour", "egg", "butter", "sugar", "milk"], "possible": ["walnuts", "pecans"] },
+    { "id": "doughnut", "name": "Doughnut", "labels": ["donut", "doughnut"], "likely": ["wheat flour", "egg", "milk", "sugar", "vegetable oil"], "possible": ["soy", "peanuts"] },
+    { "id": "pancake", "name": "Pancakes", "labels": ["pancake", "waffle", "crepe"], "likely": ["wheat flour", "egg", "milk", "butter"], "possible": ["honey", "tree nuts"] },
+    { "id": "pizza", "name": "Pizza", "labels": ["pizza"], "likely": ["wheat flour", "cheese", "tomatoes", "olive oil"], "possible": ["salami", "anchovies"] },
+    { "id": "sandwich", "name": "Sandwich", "labels": ["sandwich", "burger", "hamburger", "hot_dog", "sub"], "likely": ["wheat flour", "egg", "mustard"], "possible": ["sesame seeds", "milk", "soy"] },
+    { "id": "pasta", "name": "Pasta", "labels": ["pasta", "spaghetti", "lasagna", "ravioli", "macaroni"], "likely": ["durum wheat", "egg", "cheese"], "possible": ["pine nuts", "milk"] },
+    { "id": "noodles", "name": "Noodles", "labels": ["noodles", "ramen", "pho", "udon"], "likely": ["wheat flour", "soy sauce", "egg"], "possible": ["sesame oil", "peanuts", "shrimp", "fish sauce"] },
+    { "id": "sushi", "name": "Sushi", "labels": ["sushi", "sashimi"], "likely": ["rice", "fish", "soy sauce", "rice vinegar"], "possible": ["shrimp", "sesame seeds", "egg"] },
+    { "id": "curry", "name": "Curry", "labels": ["curry", "stew"], "likely": ["onion", "spices", "vegetable oil"], "possible": ["milk", "cashews", "peanuts", "coconut milk"] },
+    { "id": "salad", "name": "Salad", "labels": ["salad", "coleslaw"], "likely": ["tomatoes", "cucumber", "olive oil", "vinegar"], "possible": ["egg", "mustard", "walnuts", "cheese"] },
+    { "id": "ice_cream", "name": "Ice cream", "labels": ["ice_cream", "gelato", "frozen_dessert", "sundae"], "likely": ["milk", "cream", "sugar", "egg yolk"], "possible": ["peanuts", "tree nuts", "wheat flour"] },
+    { "id": "chocolate", "name": "Chocolate", "labels": ["chocolate", "candy", "confectionery", "praline", "truffle"], "likely": ["sugar", "cocoa butter", "milk"], "possible": ["hazelnuts", "peanuts", "soy lecithin"] },
+    { "id": "dumpling", "name": "Dumplings", "labels": ["dumpling", "gyoza", "dim_sum", "spring_roll"], "likely": ["wheat flour", "soy sauce", "sesame oil", "pork"], "possible": ["shrimp", "egg"] },
+    { "id": "taco", "name": "Tacos", "labels": ["taco", "burrito", "quesadilla", "nachos"], "likely": ["corn", "beef", "cheese"], "possible": ["wheat flour", "sour cream"] },
+    { "id": "fried_food", "name": "Fried food", "labels": ["fried_chicken", "french_fries", "fries", "tempura", "fish_and_chips"], "likely": ["wheat flour", "vegetable oil", "salt"], "possible": ["egg", "milk", "fish"] }
+  ]
+}

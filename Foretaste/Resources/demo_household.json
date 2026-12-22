@@ -1,0 +1,25 @@
+{
+  "familyName": "Rivera",
+  "people": [
+    {
+      "id": "demo-maya",
+      "name": "Maya",
+      "avatar": "👧",
+      "lifeStage": "child",
+      "allergies": [ { "conceptID": "peanut", "severity": "severe" } ],
+      "conditions": [],
+      "medications": [],
+      "diets": []
+    },
+    {
+      "id": "demo-dad",
+      "name": "Dad",
+      "avatar": "👨",
+      "lifeStage": "adult",
+      "allergies": [],
+      "conditions": [],
+      "medications": ["warfarin"],
+      "diets": []
+    }
+  ]
+}

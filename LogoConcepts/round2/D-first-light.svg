@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="Dbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F2E46"/><stop offset="0.55" stop-color="#2E6E68"/><stop offset="1" stop-color="#F6B26B"/></linearGradient><filter id="Dblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter><filter id="Dsoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter></defs><rect width="1024" height="1024" rx="230" fill="url(#Dbg)"/><defs>
+<radialGradient id="Dsun" cx="0.5" cy="0.4"><stop offset="0" stop-color="#FFF6C8"/><stop offset="0.6" stop-color="#FFD166"/><stop offset="1" stop-color="#F49B3A"/></radialGradient>
+<linearGradient id="Dplate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE7E2"/></linearGradient>
+<clipPath id="Dabove"><rect x="0" y="0" width="1024" height="660"/></clipPath>
+</defs>
+<circle cx="512" cy="640" r="260" fill="#FFD166" opacity="0.45" filter="url(#Dblur)"/>
+<g clip-path="url(#Dabove)">
+<line x1="720" y1="584" x2="802" y2="562" stroke="#FFE9A8" stroke-width="22" stroke-linecap="round"/><line x1="684" y1="511" x2="724" y2="481" stroke="#FFE9A8" stroke-width="22" stroke-linecap="round"/><line x1="623" y1="456" x2="667" y2="383" stroke="#FFE9A8" stroke-width="22" stroke-linecap="round"/><line x1="546" y1="428" x2="553" y2="378" stroke="#FFE9A8" stroke-width="22" stroke-linecap="round"/><line x1="464" y1="431" x2="445" y2="348" stroke="#FFE9A8" stroke-width="22" stroke-linecap="round"/><line x1="389" y1="464" x2="360" y2="423" stroke="#FFE9A8" stroke-width="22" stroke-linecap="round"/><line x1="332" y1="523" x2="260" y2="477" stroke="#FFE9A8" stroke-width="22" stroke-linecap="round"/><line x1="301" y1="599" x2="252" y2="589" stroke="#FFE9A8" stroke-width="22" stroke-linecap="round"/>
+<circle cx="512" cy="640" r="180" fill="url(#Dsun)"/>
+</g>
+<ellipse cx="512" cy="690" rx="400" ry="90" fill="url(#Dplate)"/>
+<ellipse cx="512" cy="672" rx="300" ry="52" fill="#EEF4F1"/>
+<ellipse cx="512" cy="672" rx="300" ry="52" fill="none" stroke="#CFDDD6" stroke-width="6"/>
+<path d="M150 700 Q 512 800 874 700" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="8" fill="none"/>
+<path d="M800 200 Q806.6 223.4 830 230 Q806.6 236.6 800 260 Q793.4 236.6 770 230 Q793.4 223.4 800 200 Z" fill="#FFF6D5" opacity="1"/><path d="M230 312 Q233.96 326.04 248 330 Q233.96 333.96 230 348 Q226.04 333.96 212 330 Q226.04 326.04 230 312 Z" fill="#FFF6D5" opacity="0.7"/></svg>
