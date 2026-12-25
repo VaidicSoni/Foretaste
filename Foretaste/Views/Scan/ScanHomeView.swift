@@ -170,7 +170,10 @@ struct ScanHomeView: View {
             .contentShape(.rect(cornerRadius: 24))
         }
         .buttonStyle(.plain)
-        .popoverTip(WhosEatingTip(), arrowEdge: .top)
+        // Only while this screen is on top: loading the demo family from a
+        // sample makes this card appear just as the result is pushed, and a
+        // popover from a hidden view covered the result and wouldn't close.
+        .popoverTip(model.result == nil && !model.isScanning ? WhosEatingTip() : nil, arrowEdge: .top)
         .accessibilityLabel("Who's eating: \(app.table.summary(household: profiles))")
         .accessibilityHint("Choose household members, add guests, or start a quick check")
         .accessibilityInputLabels(["Who's eating", "Choose people"])
@@ -211,10 +214,15 @@ struct ScanHomeView: View {
                 .font(.title2.weight(.bold))
                 .fontDesign(.rounded)
                 .accessibilityAddTraits(.isHeader)
+            if diners.isEmpty {
+                Text("No one added yet, so a sample loads the demo family first.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 12)], spacing: 12) {
                 ForEach(DemoSample.all) { sample in
                     Button {
-                        Task { await model.scan(sample: sample, people: diners, app: app) }
+                        Task { await scan(sample) }
                     } label: {
                         SampleTile(sample: sample)
                     }
@@ -222,6 +230,20 @@ struct ScanHomeView: View {
                 }
             }
         }
-        .disabled(diners.isEmpty || model.isScanning)
+        .disabled(model.isScanning)
+    }
+
+    /// Scans a sample. With no one set up yet, loads the demo family first,
+    /// so the very first tap shows a real result instead of doing nothing.
+    private func scan(_ sample: DemoSample) async {
+        var people = diners
+        if people.isEmpty {
+            try? app.demoHousehold.install(into: context)
+            // @Query updates on the next render; read the new people now.
+            let descriptor = FetchDescriptor<Person>(sortBy: [SortDescriptor(\.sortIndex)])
+            people = ((try? context.fetch(descriptor)) ?? []).map(\.profile)
+        }
+        guard !people.isEmpty else { return }
+        await model.scan(sample: sample, people: people, app: app)
     }
 }

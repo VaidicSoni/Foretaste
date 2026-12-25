@@ -7,5 +7,3 @@ build/
 # macOS
 .DS_Store
 
-# Logo design drafts (kept locally, not part of the app)
-LogoConcepts/

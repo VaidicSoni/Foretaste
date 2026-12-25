@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Type or paste an ingredient list instead of taking a photo: for Macs and
 /// iPads without a camera, labels too shiny or curved to photograph, or a
@@ -10,6 +11,9 @@ struct TypeIngredientsView: View {
     @State private var name = ""
     @State private var text = ""
     @FocusState private var focusesIngredients: Bool
+    /// Whether there's text to paste. Checking `hasStrings` doesn't read the
+    /// clipboard, so it never triggers the paste-permission prompt.
+    @State private var canPaste = UIPasteboard.general.hasStrings
 
     private var canCheck: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
@@ -22,12 +26,15 @@ struct TypeIngredientsView: View {
                         .focused($focusesIngredients)
                         .accessibilityHint("Type or paste the full ingredient list, including any Contains or May contain lines.")
                     // PasteButton reads the clipboard only when tapped, so
-                    // there's no "allow paste" prompt.
-                    PasteButton(payloadType: String.self) { strings in
-                        guard let pasted = strings.first else { return }
-                        text = text.isEmpty ? pasted : text + "\n" + pasted
+                    // there's no "allow paste" prompt. Hidden when there's
+                    // nothing to paste, where it would look greyed out.
+                    if canPaste {
+                        PasteButton(payloadType: String.self) { strings in
+                            guard let pasted = strings.first else { return }
+                            text = text.isEmpty ? pasted : text + "\n" + pasted
+                        }
+                        .buttonBorderShape(.capsule)
                     }
-                    .buttonBorderShape(.capsule)
                 } header: {
                     Text("Ingredients")
                 } footer: {
@@ -54,6 +61,12 @@ struct TypeIngredientsView: View {
                 }
             }
             .onAppear { focusesIngredients = true }
+            // Copying in another app (e.g. Split View) then coming back.
+            .task {
+                for await _ in NotificationCenter.default.notifications(named: UIPasteboard.changedNotification) {
+                    canPaste = UIPasteboard.general.hasStrings
+                }
+            }
         }
     }
 }

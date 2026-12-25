@@ -1,21 +1,20 @@
 import SwiftUI
 
-/// Theme swatches and light/dark choice.
+/// Theme swatches, light/dark choice, and whether the app icon follows the theme.
 struct AppearanceSection: View {
     @AppStorage("theme") private var themeChoice = ThemeChoice.garden
     @AppStorage("appearance") private var appearance = AppearanceChoice.system
+    @AppStorage(AppIconSwitcher.matchesThemeKey) private var iconMatchesTheme = false
 
     var body: some View {
         Section("Appearance") {
-            ScrollView(.horizontal) {
-                HStack(spacing: 14) {
-                    ForEach(ThemeChoice.allCases) { choice in
-                        swatch(for: choice)
-                    }
+            // Wraps at large text sizes instead of hiding themes off-screen.
+            FlowLayout(spacing: 14) {
+                ForEach(ThemeChoice.allCases) { choice in
+                    swatch(for: choice)
                 }
-                .padding(.vertical, 6)
             }
-            .scrollIndicators(.hidden)
+            .padding(.vertical, 6)
 
             Picker("Appearance", selection: $appearance) {
                 ForEach(AppearanceChoice.allCases) { choice in
@@ -23,6 +22,15 @@ struct AppearanceSection: View {
                 }
             }
             .pickerStyle(.segmented)
+
+            if UIApplication.shared.supportsAlternateIcons {
+                Toggle(isOn: $iconMatchesTheme) {
+                    Label("App icon matches theme", systemImage: "app.badge")
+                }
+            }
+        }
+        .task(id: "\(themeChoice.rawValue)-\(iconMatchesTheme)") {
+            await AppIconSwitcher.apply(themeChoice, matching: iconMatchesTheme)
         }
     }
 

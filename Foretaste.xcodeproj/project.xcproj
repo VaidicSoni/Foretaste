@@ -48,6 +48,7 @@
         "resources",
       ],
       "build-settings": {
+        "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES": "AppIcon-Citrus AppIcon-Ocean AppIcon-Berry AppIcon-Graphite",
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
         "CODE_SIGN_STYLE": "Automatic",
@@ -93,6 +94,9 @@
       "id": "579B950F30D8C5A300FC9CE5",
       "product": "Products/ForetasteTests.xctest",
       "product-type": "bundle.unit-test",
+      "dependencies": [
+        "Foretaste",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",

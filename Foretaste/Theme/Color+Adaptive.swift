@@ -40,7 +40,11 @@ extension Color {
     /// Text on a filled accent button. Every theme's accent is dark in light
     /// mode and light in dark mode, so the text flips to stay readable
     /// (white on light accents was too faint in dark mode).
-    static let onAccent = Color(light: 0xFFFFFF, dark: 0x0B1A12)
+    /// A constant, so it's safe to read from any thread (PhotosPicker
+    /// builds its label off the main actor).
+    nonisolated static let onAccent = Color(uiColor: dynamicColor(
+        light: 0xFFFFFF, dark: 0x0B1A12, highContrastLight: nil, highContrastDark: nil
+    ))
 
     /// A fixed colour (same in light and dark), e.g. for the mascot artwork.
     init(hex: UInt32) {
