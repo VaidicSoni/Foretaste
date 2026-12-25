@@ -61,6 +61,30 @@ final class ScanViewModel {
         }
     }
 
+    /// Checks typed or pasted ingredients. The text is drawn as a plain
+    /// label card so the result screen looks the same as for a photo.
+    func check(typed text: String, name: String, people: [PersonProfile], app: AppModel) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        let card = DemoLabelArt(
+            brand: "Typed in Foretaste",
+            product: name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "Ingredients" : name,
+            flavor: "",
+            bodyLines: [trimmed],
+            footer: "",
+            tint: Color(red: 0.3, green: 0.33, blue: 0.38)
+        )
+        let renderer = ImageRenderer(content: DemoSampleArtView(art: .label(card)))
+        renderer.scale = 2
+        guard let image = renderer.cgImage else {
+            errorMessage = "Those ingredients couldn't be checked. Try again."
+            return
+        }
+        // No model is involved, so explanations use the plain templates.
+        resultUsedAI = false
+        result = app.pipeline.check(typed: trimmed, name: name, people: people, image: image)
+    }
+
     func scan(sample: DemoSample, people: [PersonProfile], app: AppModel) async {
         guard let image = sample.renderImage() else {
             errorMessage = "The sample couldn't be drawn."

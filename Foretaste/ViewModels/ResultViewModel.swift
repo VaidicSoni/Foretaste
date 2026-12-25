@@ -65,6 +65,21 @@ final class ResultViewModel {
             + ["Always double-check the label."]
     }
 
+    /// Plain text for the share sheet, e.g. to tell a guest's parent what's
+    /// in a snack. Lists each person's level and reasons, and keeps the
+    /// "double-check" reminder so a shared answer never reads as "safe".
+    var shareText: String {
+        var lines = ["\(foodName) — checked with Foretaste", ""]
+        for verdict in orderedVerdicts {
+            lines.append("\(verdict.person.name): \(verdict.level.title)")
+            for finding in verdict.findings where finding.level > .ok {
+                lines.append("  • \(finding.title): \(finding.reason)")
+            }
+        }
+        lines += ["", "Always double-check the label."]
+        return lines.joined(separator: "\n")
+    }
+
     /// Lines read aloud for one person (VoiceOver custom action).
     func spokenLines(for verdict: PersonVerdict) -> [String] {
         ["\(verdict.person.name): \(verdict.level.title).", explanations[verdict.id] ?? verdict.headline]

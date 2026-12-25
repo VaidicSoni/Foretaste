@@ -11,7 +11,7 @@ struct WhosEatingTip: Tip {
 /// Points out Read aloud on the first result.
 struct ReadAloudTip: Tip {
     var title: Text { Text("Hear the result") }
-    var message: Text? { Text("Foretaste can read everyone's result aloud — handy with your hands full.") }
+    var message: Text? { Text("Tap the speaker button at the top to hear everyone's result — handy with your hands full.") }
     var image: Image? { Image(systemName: "speaker.wave.2.fill") }
 }
 

@@ -25,9 +25,12 @@ private struct PackageLabelArt: View {
                     .font(.system(size: 22, weight: .medium))
                 Text(label.product)
                     .font(.system(size: 44, weight: .heavy))
-                Text(label.flavor)
-                    .font(.system(size: 26, weight: .semibold))
-                    .opacity(0.85)
+                // Typed-ingredient cards have no flavour or footer line.
+                if !label.flavor.isEmpty {
+                    Text(label.flavor)
+                        .font(.system(size: 26, weight: .semibold))
+                        .opacity(0.85)
+                }
             }
             .foregroundStyle(.white)
             .padding(32)
@@ -40,9 +43,11 @@ private struct PackageLabelArt: View {
                         .font(.system(size: 26))
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Text(label.footer)
-                    .font(.system(size: 22, weight: .semibold))
-                    .padding(.top, 8)
+                if !label.footer.isEmpty {
+                    Text(label.footer)
+                        .font(.system(size: 22, weight: .semibold))
+                        .padding(.top, 8)
+                }
             }
             .foregroundStyle(.black)
             .padding(32)

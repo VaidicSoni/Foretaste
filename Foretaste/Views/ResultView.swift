@@ -6,6 +6,12 @@ import TipKit
 struct ResultView: View {
     @State private var model: ResultViewModel
     @State private var showsLabelDetails = false
+    /// Shows the result tips one after another instead of both at once on
+    /// the first result, which was crowded.
+    @State private var tips = TipGroup(.ordered) {
+        ReadAloudTip()
+        HighlightTip()
+    }
     @Namespace private var concernsRotor
     @Environment(AppModel.self) private var app
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverOn
@@ -15,6 +21,9 @@ struct ResultView: View {
 
     /// Assistive Access always gets the simple layout.
     private var isSimple: Bool { prefersSimple || assistiveAccess }
+    /// Typed ingredients have no photo worth showing; the card would only
+    /// repeat the text listed under "What we read".
+    private var isTyped: Bool { model.result.readMethod == .typed }
 
     init(result: ScanResult, useAI: Bool) {
         _model = State(initialValue: ResultViewModel(result: result, useAI: useAI))
@@ -24,6 +33,10 @@ struct ResultView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 header
+
+                // Inline, not a popover: popovers on the pinned toolbar
+                // button never appeared.
+                TipView(tips.currentTip as? ReadAloudTip)
 
                 // Verdicts come first so VoiceOver reaches them before anything else.
                 VStack(spacing: 16) {
@@ -51,7 +64,7 @@ struct ResultView: View {
                 }
 
                 if isSimple && !showsLabelDetails {
-                    Button("Show the photo and what was read", systemImage: "doc.text.magnifyingglass") {
+                    Button(isTyped ? "Show what was read" : "Show the photo and what was read", systemImage: "doc.text.magnifyingglass") {
                         withAnimation(.smooth) { showsLabelDetails = true }
                     }
                     .buttonStyle(.glass)
@@ -86,7 +99,11 @@ struct ResultView: View {
                           systemImage: app.speech.isSpeaking ? "stop.fill" : "speaker.wave.2.fill")
                         .contentTransition(.symbolEffect(.replace))
                 }
-                .popoverTip(ReadAloudTip())
+            }
+            ToolbarItem(placement: .primaryAction) {
+                ShareLink(item: model.shareText, subject: Text(model.foodName)) {
+                    Label("Share result", systemImage: "square.and.arrow.up")
+                }
             }
         }
         .levelHaptics(model.assessment.overallLevel, trigger: model.result.id.uuidString)
@@ -99,13 +116,15 @@ struct ResultView: View {
 
     @ViewBuilder
     private var labelDetails: some View {
-        sectionTitle("On the label")
-        if !model.highlights.isEmpty {
-            TipView(HighlightTip())
+        if !isTyped {
+            sectionTitle("On the label")
+            if !model.highlights.isEmpty {
+                TipView(tips.currentTip as? HighlightTip)
+            }
+            HighlightedImageView(image: model.result.image, highlights: model.highlights)
+                .frame(maxHeight: 480)
+                .frame(maxWidth: .infinity)
         }
-        HighlightedImageView(image: model.result.image, highlights: model.highlights)
-            .frame(maxHeight: 480)
-            .frame(maxWidth: .infinity)
 
         LabelReadingSection(result: model.result, graph: app.graph)
     }

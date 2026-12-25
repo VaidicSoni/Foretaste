@@ -24,7 +24,7 @@ struct LabelReadingSection: View {
             }
 
             if !result.ocr.isEmpty {
-                DisclosureGroup("Text found on the photo", isExpanded: $showsRawText) {
+                DisclosureGroup(result.readMethod == .typed ? "Text you typed" : "Text found on the photo", isExpanded: $showsRawText) {
                     Text(result.ocr.text)
                         .font(.callout.monospaced())
                         .textSelection(.enabled)

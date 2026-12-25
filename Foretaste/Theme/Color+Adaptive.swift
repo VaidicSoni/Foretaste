@@ -6,7 +6,20 @@ extension Color {
     /// variants for Increase Contrast, so every theme colour meets contrast
     /// guidelines without each view checking the settings itself.
     init(light: UInt32, dark: UInt32, highContrastLight: UInt32? = nil, highContrastDark: UInt32? = nil) {
-        self.init(uiColor: UIColor { traits in
+        self.init(uiColor: Self.dynamicColor(
+            light: light, dark: dark, highContrastLight: highContrastLight, highContrastDark: highContrastDark
+        ))
+    }
+
+    /// Builds the trait-based colour outside the main actor on purpose.
+    /// SwiftUI resolves glass tints on a background render thread and calls
+    /// this provider there; with the app's default MainActor isolation the
+    /// closure would be main-actor-only and the runtime check crashes the
+    /// app (seen on the onboarding page with a tinted glass button).
+    private nonisolated static func dynamicColor(
+        light: UInt32, dark: UInt32, highContrastLight: UInt32?, highContrastDark: UInt32?
+    ) -> UIColor {
+        UIColor { @Sendable traits in
             let isDark = traits.userInterfaceStyle == .dark
             let isHighContrast = traits.accessibilityContrast == .high
             let hex: UInt32 = switch (isDark, isHighContrast) {
@@ -21,7 +34,7 @@ extension Color {
                 blue: CGFloat(hex & 0xFF) / 255,
                 alpha: 1
             )
-        })
+        }
     }
 
     /// Text on a filled accent button. Every theme's accent is dark in light

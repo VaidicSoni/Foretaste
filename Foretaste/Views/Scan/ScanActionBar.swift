@@ -2,7 +2,8 @@ import PhotosUI
 import SwiftUI
 
 /// The floating Liquid Glass controls at the bottom of the scan screen:
-/// the main "Scan food" action and a photo-library button beside it.
+/// the main "Scan food" action, plus photo-library and "type ingredients"
+/// buttons beside it.
 ///
 /// They sit in one `GlassEffectContainer` so the two shapes render together
 /// and blend as they move, as the design guidelines recommend for
@@ -11,6 +12,7 @@ struct ScanActionBar: View {
     @Binding var photoItem: PhotosPickerItem?
     let isEnabled: Bool
     let onCamera: () -> Void
+    let onType: () -> Void
 
     @Namespace private var glass
 
@@ -51,6 +53,17 @@ struct ScanActionBar: View {
                     .controlSize(.large)
                     .glassEffectID("library", in: glass)
                 }
+
+                Button(action: onType) {
+                    Image(systemName: "keyboard")
+                        .font(.title3)
+                        .frame(width: 34, height: 34)
+                }
+                .accessibilityLabel("Type ingredients")
+                .accessibilityInputLabels(["Type ingredients", "Paste ingredients", "Keyboard"])
+                .buttonStyle(.glass)
+                .controlSize(.large)
+                .glassEffectID("type", in: glass)
             }
         }
         .disabled(!isEnabled)

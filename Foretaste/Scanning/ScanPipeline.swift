@@ -55,6 +55,34 @@ nonisolated struct ScanPipeline: Sendable {
         return ScanResult(image: image, ocr: ocr, assessment: assessment, readMethod: method)
     }
 
+    /// Checks an ingredient list someone typed or pasted (no camera, a
+    /// shiny label, or a list copied from a shop's website).
+    ///
+    /// The text goes straight to the engine as the "label text" too, so
+    /// every ingredient is confirmed against what was typed, and "Contains"
+    /// or "May contain" sentences inside it are still found.
+    /// - Parameter image: a picture of the typed text, shown on the result
+    ///   screen in place of a photo.
+    func check(typed text: String, name: String, people: [PersonProfile], image: CGImage) -> ScanResult {
+        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let food = ParsedFood(
+            name: trimmedName.isEmpty ? "Typed ingredients" : trimmedName,
+            ingredients: Self.sentences(in: text)
+        )
+        let assessment = SafetyEngine(graph: graph).evaluate(food, for: people, ocr: OCRResult(plainText: text))
+        return ScanResult(image: image, ocr: OCRResult(plainText: text), assessment: assessment, readMethod: .typed)
+    }
+
+    /// Splits typed text at line breaks and sentence ends, so "…, salt. May
+    /// contain tree nuts." doesn't read "salt" as part of the warning.
+    /// A full stop only ends a sentence when a space or line break follows,
+    /// so "1.5%" stays whole.
+    static func sentences(in text: String) -> [String] {
+        text.split(separator: /\.\s+|\n+/)
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+    }
+
     private func guessDish(in image: CGImage, hint: String?) async -> ParsedFood {
         if let hint, let dish = dishes.dish(id: hint) {
             return dishes.parsedFood(for: dish)

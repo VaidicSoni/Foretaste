@@ -8,12 +8,15 @@ nonisolated struct ScanResult: Identifiable, Hashable, Sendable {
         case appleIntelligence
         case textRecognition
         case dishGuess
+        /// Typed or pasted by the person, so there's nothing to misread.
+        case typed
 
         var title: String {
             switch self {
             case .appleIntelligence: "Read with Apple Intelligence, checked against the label text"
             case .textRecognition: "Read with on-device text recognition"
             case .dishGuess: "No label found — typical ingredients for this food"
+            case .typed: "Typed in by you"
             }
         }
 
@@ -22,6 +25,7 @@ nonisolated struct ScanResult: Identifiable, Hashable, Sendable {
             case .appleIntelligence: "apple.intelligence"
             case .textRecognition: "text.viewfinder"
             case .dishGuess: "fork.knife"
+            case .typed: "keyboard"
             }
         }
     }

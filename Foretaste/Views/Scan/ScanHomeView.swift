@@ -23,6 +23,7 @@ struct ScanHomeView: View {
     @State private var showsCamera = false
     @State private var photoItem: PhotosPickerItem?
     @State private var showsGuidedDemo = false
+    @State private var showsTyping = false
 
     private var profiles: [PersonProfile] { people.map(\.profile) }
     /// Who this scan is for: the household as set in "Who's eating?", plus guests.
@@ -61,9 +62,12 @@ struct ScanHomeView: View {
             .navigationTitle("Foretaste")
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaBar(edge: .bottom) {
-                ScanActionBar(photoItem: $photoItem, isEnabled: !diners.isEmpty && !model.isScanning) {
-                    showsCamera = true
-                }
+                ScanActionBar(
+                    photoItem: $photoItem,
+                    isEnabled: !diners.isEmpty && !model.isScanning,
+                    onCamera: { showsCamera = true },
+                    onType: { showsTyping = true }
+                )
             }
             .navigationDestination(item: $model.result) { result in
                 ResultView(result: result, useAI: model.resultUsedAI)
@@ -77,6 +81,11 @@ struct ScanHomeView: View {
                     Task { await model.scan(photo: photo, people: diners, app: app) }
                 }
                 .ignoresSafeArea()
+            }
+            .sheet(isPresented: $showsTyping) {
+                TypeIngredientsView { text, name in
+                    model.check(typed: text, name: name, people: diners, app: app)
+                }
             }
             .sheet(isPresented: $showsGuidedDemo) {
                 GuidedDemoView()
