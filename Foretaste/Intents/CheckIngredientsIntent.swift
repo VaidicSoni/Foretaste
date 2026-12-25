@@ -11,7 +11,7 @@ struct CheckIngredientsIntent: AppIntent {
     )
     static var supportedModes: IntentModes { .background }
 
-    @Parameter(title: "Ingredients", description: "The ingredient list, in any supported language.")
+    @Parameter(title: "Ingredients", description: "The ingredient list, as printed on the label.")
     var ingredients: String
 
     @MainActor

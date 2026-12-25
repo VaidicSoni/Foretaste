@@ -89,8 +89,8 @@ private struct CookieArt: View {
     }
 }
 
-#Preview("French cookie label") {
-    DemoSampleArtView(art: DemoSample.frenchCookie.art)
+#Preview("Shortbread label") {
+    DemoSampleArtView(art: DemoSample.peanutShortbread.art)
 }
 
 #Preview("Bakery cookie") {

@@ -19,9 +19,9 @@ struct GuidedDemoStep: Identifiable {
         ),
         GuidedDemoStep(
             id: 1,
-            title: "A label in French",
-            story: "Grandma brought cookies back from Paris. Nobody at home reads French.",
-            sample: .frenchCookie
+            title: "Hidden in the list",
+            story: "Grandma brought shortbread cookies. The peanuts are buried halfway down a long ingredient list.",
+            sample: .peanutShortbread
         ),
         GuidedDemoStep(
             id: 2,
@@ -38,8 +38,8 @@ struct GuidedDemoStep: Identifiable {
         GuidedDemoStep(
             id: 4,
             title: "Without Apple Intelligence",
-            story: "The same French label, read only with on-device text recognition. The same rules decide, so the answer for Maya doesn't change.",
-            sample: .frenchCookie,
+            story: "The same cookie label, read only with on-device text recognition. The same rules decide, so the answer for Maya doesn't change.",
+            sample: .peanutShortbread,
             allowAI: false
         ),
         GuidedDemoStep(

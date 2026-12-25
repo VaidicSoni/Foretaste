@@ -42,7 +42,7 @@ struct AssistiveAccessRootView: View {
                     }
                     .buttonStyle(.borderedProminent)
                     bigButton("Try an example", systemImage: "sparkles") {
-                        Task { await model.scan(sample: .frenchCookie, people: diners, app: app) }
+                        Task { await model.scan(sample: .peanutShortbread, people: diners, app: app) }
                     }
                 }
             }

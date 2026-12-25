@@ -26,8 +26,8 @@ struct ScanPipelineTests {
         result.assessment.verdicts.first { $0.person.id == person.id }?.level
     }
 
-    @Test func frenchCookie() async throws {
-        let result = try await scan(.frenchCookie, people: [maya, dad])
+    @Test func peanutShortbread() async throws {
+        let result = try await scan(.peanutShortbread, people: [maya, dad])
         #expect(result.readMethod == .textRecognition)
         #expect(level(result, maya) == .avoid)
         #expect(level(result, dad) == .ok, "\(result.assessment.verdicts.last?.findings.map(\.title) ?? [])")
@@ -51,14 +51,14 @@ struct ScanPipelineTests {
         #expect(level(result, dad) == .unverified)
     }
 
-    @Test func germanChocolate() async throws {
-        let result = try await scan(.germanChocolate, people: [maya, dad])
-        #expect(level(result, maya) == .avoid, "Severe allergy + 'kann Spuren von Erdnüssen'")
+    @Test func hazelnutChocolate() async throws {
+        let result = try await scan(.hazelnutChocolate, people: [maya, dad])
+        #expect(level(result, maya) == .avoid, "Severe allergy + 'may contain traces of peanuts'")
         #expect(level(result, dad) == .ok, "\(result.assessment.unrecognizedItems.map(\.text))")
     }
 
-    @Test func japaneseCrackers() async throws {
-        let result = try await scan(.japaneseCrackers, people: [maya, dad])
+    @Test func riceCrackers() async throws {
+        let result = try await scan(.riceCrackers, people: [maya, dad])
         #expect(level(result, maya) == .avoid)
         #expect(level(result, dad) == .ok, "\(result.assessment.unrecognizedItems.map(\.text)) / \(result.ocr.text)")
     }

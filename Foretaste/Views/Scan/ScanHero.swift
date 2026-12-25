@@ -16,7 +16,7 @@ struct ScanHero: View {
                     .font(.largeTitle.weight(.bold))
                     .fontDesign(.rounded)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("Point at a label, a label in another language, or food with no label at all.")
+                Text("Point at a food label, or at food with no label at all.")
                     .font(.body.weight(.medium))
                     .foregroundStyle(.primary.opacity(0.8))
             }

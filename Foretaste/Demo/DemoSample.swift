@@ -41,20 +41,20 @@ struct DemoLabelArt: Hashable {
 }
 
 extension DemoSample {
-    static let frenchCookie = DemoSample(
-        id: "french_cookie",
-        title: "French cookies",
-        detail: "Sablés aux cacahuètes",
+    static let peanutShortbread = DemoSample(
+        id: "peanut_shortbread",
+        title: "Shortbread cookies",
+        detail: "Peanuts hidden in the list",
         symbol: "birthday.cake",
         art: .label(DemoLabelArt(
-            brand: "Biscuiterie du Port",
-            product: "Sablés Cacahuète",
-            flavor: "Pur beurre",
+            brand: "Harbor Bakehouse",
+            product: "BUTTER SHORTBREAD",
+            flavor: "Classic Recipe",
             bodyLines: [
-                "Ingrédients : farine de blé, sucre, beurre, ARACHIDES (12 %), œufs, sel, poudres à lever : carbonates de sodium.",
-                "Peut contenir des traces de fruits à coque."
+                "INGREDIENTS: Wheat flour, sugar, butter, peanuts (12%), eggs, salt, raising agent: sodium carbonates.",
+                "May contain traces of tree nuts."
             ],
-            footer: "Poids net : 150 g",
+            footer: "Net Wt 5.3 oz (150 g)",
             tint: Color(red: 0.12, green: 0.27, blue: 0.55)
         ))
     )
@@ -85,38 +85,38 @@ extension DemoSample {
         dishHint: "cookie"
     )
 
-    static let germanChocolate = DemoSample(
-        id: "german_chocolate",
-        title: "German chocolate",
-        detail: "Vollmilch mit Haselnüssen",
+    static let hazelnutChocolate = DemoSample(
+        id: "hazelnut_chocolate",
+        title: "Milk chocolate",
+        detail: "A \u{201C}may contain\u{201D} warning",
         symbol: "rectangle.split.3x3",
         art: .label(DemoLabelArt(
-            brand: "Alpenhof",
-            product: "Vollmilch-Schokolade",
-            flavor: "mit ganzen Haselnüssen",
+            brand: "Alpine Valley",
+            product: "MILK CHOCOLATE",
+            flavor: "with Whole Hazelnuts",
             bodyLines: [
-                "Zutaten: Zucker, Kakaobutter, Vollmilchpulver, Haselnüsse (15 %), Kakaomasse, Emulgator: Lecithine (Soja), Aroma.",
-                "Kann Spuren von Erdnüssen enthalten."
+                "INGREDIENTS: Sugar, cocoa butter, whole milk powder, hazelnuts (15%), cocoa mass, emulsifier: soy lecithin, natural flavor.",
+                "May contain traces of peanuts."
             ],
-            footer: "Nettogewicht: 100 g",
+            footer: "Net Wt 3.5 oz (100 g)",
             tint: Color(red: 0.36, green: 0.2, blue: 0.12)
         ))
     )
 
-    static let japaneseCrackers = DemoSample(
-        id: "japanese_crackers",
-        title: "Japanese crackers",
-        detail: "ピーナッツせんべい",
+    static let riceCrackers = DemoSample(
+        id: "rice_crackers",
+        title: "Rice crackers",
+        detail: "Peanut in the \u{201C}Contains\u{201D} line",
         symbol: "circle.grid.2x2",
         art: .label(DemoLabelArt(
-            brand: "米菓本舗",
-            product: "ピーナッツせんべい",
-            flavor: "しお味",
+            brand: "Golden Field",
+            product: "RICE CRACKERS",
+            flavor: "Lightly Salted",
             bodyLines: [
-                "原材料名：小麦粉、砂糖、落花生、植物油脂、食塩、膨張剤",
-                "（一部に小麦・落花生を含む）"
+                "INGREDIENTS: Rice flour, wheat flour, sugar, peanuts, vegetable oil, salt, leavening agent.",
+                "CONTAINS: WHEAT, PEANUTS."
             ],
-            footer: "内容量：12枚",
+            footer: "12 crackers",
             tint: Color(red: 0.7, green: 0.18, blue: 0.16)
         ))
     )
@@ -141,6 +141,6 @@ extension DemoSample {
 
     /// Every bundled sample, in the order shown in the picker.
     static let all: [DemoSample] = [
-        frenchCookie, kaleChips, bakeryCookie, germanChocolate, japaneseCrackers, grapefruitSoda
+        peanutShortbread, kaleChips, bakeryCookie, hazelnutChocolate, riceCrackers, grapefruitSoda
     ]
 }

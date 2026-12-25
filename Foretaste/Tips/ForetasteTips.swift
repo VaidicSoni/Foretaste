@@ -18,6 +18,6 @@ struct ReadAloudTip: Tip {
 /// Explains the highlight boxes on the photo.
 struct HighlightTip: Tip {
     var title: Text { Text("See where it's printed") }
-    var message: Text? { Text("Boxes mark the exact words on the label that matter, in any language.") }
+    var message: Text? { Text("Boxes mark the exact words on the label that matter.") }
     var image: Image? { Image(systemName: "viewfinder") }
 }

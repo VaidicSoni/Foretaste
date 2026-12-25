@@ -16,7 +16,7 @@ struct OnboardingView: View {
         OnboardingPage(
             symbol: "fork.knife.circle.fill",
             title: "Know before you bite",
-            text: "Point your camera at any food — a label, a label in another language, or food with no label at all.",
+            text: "Point your camera at any food — a packaged label, or food with no label at all.",
             showsMascot: true
         ),
         OnboardingPage(
