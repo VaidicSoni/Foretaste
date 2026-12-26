@@ -28,14 +28,13 @@ nonisolated struct FallbackParser: Sendable {
         var contains: [String] = []
         var mayContain: [String] = []
 
-        let headerIndex = normalizedLines.firstIndex { line in
-            graph.ingredientHeaders.contains { startsWithPhrase(line, $0) }
-        }
+        let header = findHeader(in: lines, normalized: normalizedLines)
+        let headerIndex = header?.index
 
-        if let headerIndex {
-            // The header line itself usually continues with the first ingredients.
-            ingredientText.append(stripHeader(from: lines[headerIndex]))
-            var index = headerIndex + 1
+        if let header {
+            // The header line usually continues with the first ingredients.
+            ingredientText.append(header.rest)
+            var index = header.index + 1
             while index < lines.count {
                 let normalized = normalizedLines[index]
                 if Self.stopMarkers.contains(where: normalized.contains) { break }
@@ -54,31 +53,108 @@ nonisolated struct FallbackParser: Sendable {
             }
         }
 
-        // Legibility: Vision's confidence numbers are coarse (and lower for
-        // Chinese and Japanese even when the text is read perfectly), so
-        // recognizing most pieces as known ingredients also counts as proof
-        // the label was read well.
-        var legibility = max(ocr.confidence, recognizedFraction(of: ingredientText))
+        let source: FoodSource
         if headerIndex == nil {
-            // No header found: fall back to every line that mentions a known
-            // ingredient, and mark the result unverified.
+            // No ingredient list: most likely the front of the package. Keep
+            // only lines naming something Foretaste knows, so "Peanut Butter
+            // Cups" is still flagged but slogans aren't read as ingredients.
+            source = .packageFront
             ingredientText = lines.filter { line in
                 !mayContain.contains(line) && !contains.contains(line) && !graph.matches(in: line).isEmpty
             }
-            legibility = min(legibility, 0.6)
+        } else {
+            source = .packagedLabel
         }
 
-        let joined = ingredientText.joined(separator: " ")
+        let joined = Self.joinWrapped(ingredientText)
         return ParsedFood(
             name: productName(from: ocr, before: headerIndex),
-            source: .packagedLabel,
+            source: source,
             ingredients: joined.isEmpty ? [] : [joined],
             containsStatement: contains,
             mayContainStatement: mayContain,
             detectedLanguage: Self.language(of: joined.isEmpty ? ocr.text : joined),
-            legibility: legibility,
+            legibility: legibility(of: ocr, ingredientText: ingredientText, hasHeader: headerIndex != nil),
             reader: .rules
         )
+    }
+
+    /// How clearly the photo was read, 0…1.
+    ///
+    /// Takes the best of three signals, because each one alone undersells a
+    /// good photo: Vision's confidence (coarse, low for CJK), the share of
+    /// words that look cleanly read, and the share of pieces that are known
+    /// ingredients. Unknown-but-sharp words lower none of these to "hard to
+    /// read"; they're reported as "Unrecognized" instead.
+    func legibility(of ocr: OCRResult, ingredientText: [String], hasHeader: Bool) -> Double {
+        // Judge the ingredient list when there is one; otherwise the whole photo.
+        let judged = hasHeader ? ingredientText : ocr.lines.map(\.text)
+        let quality = ReadingQuality.score(of: judged) ?? 0
+        let recognized = hasHeader ? recognizedFraction(of: ingredientText) : 0
+        return max(ocr.confidence, quality, recognized)
+    }
+
+    /// Joins ingredient lines, re-joining words hyphenated across a line
+    /// break ("nia-" + "cin" → "niacin") so they aren't reported as unknown.
+    static func joinWrapped(_ lines: [String]) -> String {
+        var result = ""
+        for raw in lines {
+            let line = raw.trimmingCharacters(in: .whitespaces)
+            guard !line.isEmpty else { continue }
+            if result.hasSuffix("-"), let first = line.first, first.isLowercase {
+                result.removeLast()
+                result += line
+            } else {
+                result += result.isEmpty ? line : " " + line
+            }
+        }
+        return result
+    }
+
+    /// The ingredient-list header and the text after it on the same line.
+    ///
+    /// Usually the header starts a line, but photos often catch it mid-line
+    /// ("Allergy advice… INGREDIENTS: wheat flour…"), so a header followed
+    /// by a colon is accepted anywhere.
+    private func findHeader(in lines: [String], normalized: [String]) -> (index: Int, rest: String)? {
+        for (index, line) in lines.enumerated() {
+            if graph.ingredientHeaders.contains(where: { startsWithPhrase(normalized[index], $0) }) {
+                return (index, stripHeader(from: line))
+            }
+            for header in graph.ingredientHeaders {
+                if let rest = textAfterHeaderColon(header, in: line) {
+                    return (index, rest)
+                }
+            }
+        }
+        return nil
+    }
+
+    /// "Keep dry. INGREDIENTS: sugar" with header "ingredient" → "sugar".
+    /// Headers are stored normalized (no accents, plural trimmed), so the
+    /// search ignores case and accents and allows a short plural ending.
+    private func textAfterHeaderColon(_ header: String, in line: String) -> String? {
+        var searchStart = line.startIndex
+        while let found = line.range(of: header, options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
+                                     range: searchStart..<line.endIndex) {
+            searchStart = found.upperBound
+            // Whole word on the left for spaced languages ("Allergen" ≠ "gen").
+            if !TextNormalizer.isSpaceless(header), found.lowerBound > line.startIndex,
+               line[line.index(before: found.lowerBound)].isLetter {
+                continue
+            }
+            var cursor = found.upperBound
+            var suffixLetters = 0
+            while cursor < line.endIndex, line[cursor].isLetter, suffixLetters < 2 {
+                cursor = line.index(after: cursor)
+                suffixLetters += 1
+            }
+            while cursor < line.endIndex, line[cursor] == " " { cursor = line.index(after: cursor) }
+            if cursor < line.endIndex, line[cursor] == ":" || line[cursor] == "：" {
+                return String(line[line.index(after: cursor)...]).trimmingCharacters(in: .whitespaces)
+            }
+        }
+        return nil
     }
 
     // MARK: - Helpers

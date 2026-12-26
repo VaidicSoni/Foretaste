@@ -109,9 +109,11 @@ struct FallbackParserTests {
         #expect(food.ingredients == ["小麦粉、砂糖、落花生"])
     }
 
-    @Test func noHeaderLowersLegibility() {
+    /// No header means the front of the pack, not a blurry photo.
+    @Test func noHeaderIsReadAsPackageFront() {
         let food = parser.parse(OCRResult(plainText: "Peanut butter cups\nmilk chocolate", confidence: 1))
-        #expect(food.legibility < SafetyEngine.minimumLegibility)
+        #expect(food.source == .packageFront)
+        #expect(food.legibility >= SafetyEngine.minimumLegibility)
         #expect(!food.ingredients.isEmpty)
     }
 }

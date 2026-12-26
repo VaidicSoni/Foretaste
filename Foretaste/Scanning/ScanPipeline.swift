@@ -34,7 +34,18 @@ nonisolated struct ScanPipeline: Sendable {
         var food: ParsedFood
         var method: ScanResult.ReadMethod
 
-        if useAI, let read = try? await labelReader.read(image, ocr: ocr) {
+        if useAI, var read = try? await labelReader.read(image, ocr: ocr) {
+            if !ocr.isEmpty {
+                // The model's own legibility score is a guess about itself;
+                // judge the photo by what OCR actually read instead.
+                read.legibility = parsed.legibility
+                // No ingredient header anywhere in the text: the model is
+                // looking at the front of the pack, and any "ingredients" it
+                // lists beyond what's printed are its guesses.
+                if read.source == .packagedLabel && parsed.source == .packageFront {
+                    read.source = .packageFront
+                }
+            }
             food = read
             method = .appleIntelligence
             // If the model missed an ingredient list the rules found, keep

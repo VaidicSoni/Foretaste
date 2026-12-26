@@ -29,12 +29,22 @@ nonisolated struct SafetyEngine: Sendable {
     private func readItems(of food: ParsedFood, crossCheck: LabelCrossCheck) -> [LabelItem] {
         // Model output must be found in the OCR text; rule-based output came
         // from the OCR text, and unlabeled food has no text to check against.
-        let mustConfirm = food.reader == .model && food.source == .packagedLabel && crossCheck.hasText
-        let ingredientStatement: LabelItem.Statement = food.source == .packagedLabel ? .ingredient : .likely
+        let mustConfirm = food.reader == .model && food.source.isPrinted && crossCheck.hasText
+        // Words printed on the pack are facts, even on the front: "Peanut
+        // Butter Cups" contains peanut. Only unlabeled food and menus are guesses.
+        let ingredientStatement: LabelItem.Statement = food.source.isPrinted ? .ingredient : .likely
 
         var items: [LabelItem] = []
         for line in food.ingredients {
-            items += self.items(in: line, as: ingredientStatement, mustConfirm: mustConfirm, crossCheck: crossCheck)
+            var lineItems = self.items(in: line, as: ingredientStatement, mustConfirm: mustConfirm, crossCheck: crossCheck)
+            if food.source == .packageFront {
+                // The front is product names and slogans, not an ingredient
+                // list: unknown words there ("Cups", "Family size") aren't
+                // ingredients, and model guesses not printed on it can't be
+                // checked. Keep only known ingredients that are really printed.
+                lineItems = lineItems.filter { $0.isRecognized && $0.confirmedOnLabel }
+            }
+            items += lineItems
         }
         for line in food.containsStatement {
             items += self.items(in: line, as: .contains, mustConfirm: mustConfirm, crossCheck: crossCheck)
@@ -156,6 +166,9 @@ nonisolated struct SafetyEngine: Sendable {
         case .menu:
             notices.append(notice(.noLabel, "menu", "Menu description",
                                   "Menus rarely list every ingredient. Ask the staff before ordering."))
+        case .packageFront:
+            notices.append(notice(.noLabel, "packageFront", "Ingredient list not in the photo",
+                                  "This looks like the front of the package. Turn it over and scan the ingredient list for a full check."))
         case .packagedLabel:
             if !items.contains(where: { $0.statement == .ingredient }) {
                 notices.append(notice(.noLabel, "noIngredients", "No ingredient list found",
@@ -168,7 +181,7 @@ nonisolated struct SafetyEngine: Sendable {
                                   "Parts of the label couldn't be read clearly, so something may have been missed."))
         }
 
-        if food.reader == .model && food.source == .packagedLabel && !crossCheck.hasText {
+        if food.reader == .model && food.source.isPrinted && !crossCheck.hasText {
             notices.append(notice(.notOnLabel, "noOCR", "Couldn't double-check the label",
                                   "Text recognition found no words to confirm what Apple Intelligence read."))
         }

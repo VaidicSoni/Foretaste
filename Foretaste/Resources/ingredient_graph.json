@@ -289,7 +289,8 @@
           "ghee",
           "curd",
           "milk chocolate",
-          "milk ingredients"
+          "milk ingredients",
+          "white chocolate"
         ],
         "fr": [
           "lait",
@@ -2736,7 +2737,10 @@
           "corn oil",
           "vegetable fat",
           "shea butter",
-          "high oleic sunflower oil"
+          "high oleic sunflower oil",
+          "cottonseed oil",
+          "safflower oil",
+          "high oleic safflower oil"
         ],
         "fr": [
           "huile végétale",
@@ -2880,7 +2884,17 @@
           "cocoa liquor",
           "cacao",
           "fat-reduced cocoa",
-          "cocoa butter"
+          "cocoa butter",
+          "chocolate",
+          "chocolate liquor",
+          "unsweetened chocolate",
+          "semisweet chocolate",
+          "semisweet chocolate chips",
+          "bittersweet chocolate",
+          "dark chocolate",
+          "chocolate chips",
+          "cocoa processed with alkali",
+          "dutch process cocoa"
         ],
         "fr": [
           "cacao",
@@ -3152,7 +3166,14 @@
           "e322",
           "e471",
           "e476",
-          "polyglycerol polyricinoleate"
+          "polyglycerol polyricinoleate",
+          "polysorbate 80",
+          "polysorbate 60",
+          "polysorbate",
+          "e433",
+          "e435",
+          "sodium stearoyl lactylate",
+          "datem"
         ],
         "fr": [
           "émulsifiant",
@@ -3301,7 +3322,15 @@
           "e282",
           "e306",
           "e307",
-          "e392"
+          "e392",
+          "tbhq",
+          "bht",
+          "bha",
+          "e319",
+          "e320",
+          "e321",
+          "calcium disodium edta",
+          "disodium edta"
         ],
         "fr": [
           "conservateur",
@@ -3485,7 +3514,25 @@
           "e133",
           "e129",
           "e102",
-          "e110"
+          "e110",
+          "red 40",
+          "red 40 lake",
+          "red 3",
+          "yellow 5",
+          "yellow 5 lake",
+          "yellow 6",
+          "yellow 6 lake",
+          "blue 1",
+          "blue 1 lake",
+          "blue 2",
+          "blue 2 lake",
+          "green 3",
+          "titanium dioxide",
+          "e171",
+          "artificial color",
+          "artificial colors",
+          "turmeric extract",
+          "spirulina extract"
         ],
         "fr": [
           "colorant",
@@ -4436,6 +4483,206 @@
           "藜麦",
           "小米",
           "高粱"
+        ]
+      }
+    },
+    {
+      "id": "flavour_enhancer",
+      "name": "Flavour enhancer",
+      "kind": "common",
+      "aliases": {
+        "en": [
+          "flavour enhancer",
+          "flavor enhancer",
+          "msg",
+          "monosodium glutamate",
+          "disodium inosinate",
+          "disodium guanylate",
+          "disodium 5'-ribonucleotides",
+          "e621",
+          "e627",
+          "e631",
+          "e635"
+        ],
+        "fr": [
+          "exhausteur de goût",
+          "glutamate monosodique"
+        ],
+        "es": [
+          "potenciador del sabor",
+          "glutamato monosódico"
+        ],
+        "de": [
+          "*geschmacksverstärker",
+          "*mononatriumglutamat"
+        ],
+        "it": [
+          "esaltatore di sapidità",
+          "glutammato monosodico"
+        ],
+        "ja": [
+          "グルタミン酸ナトリウム"
+        ],
+        "zh": [
+          "味精",
+          "谷氨酸钠",
+          "增味剂"
+        ]
+      }
+    },
+    {
+      "id": "vitamins_minerals",
+      "name": "Added vitamins and minerals",
+      "kind": "common",
+      "aliases": {
+        "en": [
+          "vitamin",
+          "vitamins",
+          "mineral",
+          "minerals",
+          "niacin",
+          "niacinamide",
+          "reduced iron",
+          "iron",
+          "ferrous sulfate",
+          "thiamine mononitrate",
+          "thiamin mononitrate",
+          "thiamine",
+          "thiamin",
+          "riboflavin",
+          "folic acid",
+          "folate",
+          "calcium",
+          "calcium carbonate",
+          "zinc",
+          "zinc oxide",
+          "vitamin a",
+          "vitamin a palmitate",
+          "vitamin b6",
+          "vitamin b12",
+          "cyanocobalamin",
+          "vitamin c",
+          "vitamin d",
+          "vitamin d2",
+          "vitamin d3",
+          "vitamin e",
+          "vitamin e acetate",
+          "pyridoxine hydrochloride",
+          "potassium iodide",
+          "magnesium oxide",
+          "biotin",
+          "calcium pantothenate",
+          "d-calcium pantothenate",
+          "cholecalciferol"
+        ],
+        "fr": [
+          "vitamine",
+          "vitamines",
+          "minéraux",
+          "fer",
+          "niacine",
+          "riboflavine",
+          "acide folique",
+          "carbonate de calcium",
+          "thiamine"
+        ],
+        "es": [
+          "vitamina",
+          "vitaminas",
+          "minerales",
+          "hierro",
+          "niacina",
+          "riboflavina",
+          "ácido fólico",
+          "carbonato de calcio",
+          "tiamina"
+        ],
+        "de": [
+          "*vitamin",
+          "*vitamine",
+          "*mineralstoffe",
+          "eisen",
+          "niacin",
+          "riboflavin",
+          "folsäure",
+          "calciumcarbonat",
+          "thiamin"
+        ],
+        "it": [
+          "vitamina",
+          "vitamine",
+          "minerali",
+          "ferro",
+          "niacina",
+          "riboflavina",
+          "acido folico",
+          "carbonato di calcio",
+          "tiamina"
+        ],
+        "ja": [
+          "ビタミン",
+          "鉄",
+          "カルシウム",
+          "ナイアシン"
+        ],
+        "zh": [
+          "维生素",
+          "铁",
+          "钙",
+          "烟酸",
+          "叶酸"
+        ]
+      },
+      "notes": "Fortification added to flour, cereal and drinks. Recognized so it isn't reported as unknown."
+    },
+    {
+      "id": "fiber",
+      "name": "Added fibre",
+      "kind": "common",
+      "aliases": {
+        "en": [
+          "fiber",
+          "fibre",
+          "dietary fiber",
+          "chicory root fiber",
+          "chicory root extract",
+          "chicory root",
+          "inulin",
+          "soluble corn fiber",
+          "polydextrose",
+          "powdered cellulose",
+          "psyllium husk"
+        ],
+        "fr": [
+          "fibres",
+          "fibre",
+          "inuline",
+          "fibre de chicorée"
+        ],
+        "es": [
+          "fibra",
+          "inulina",
+          "fibra de achicoria",
+          "celulosa"
+        ],
+        "de": [
+          "*ballaststoffe",
+          "inulin",
+          "*zellulose"
+        ],
+        "it": [
+          "fibre",
+          "fibra",
+          "inulina",
+          "cellulosa"
+        ],
+        "ja": [
+          "食物繊維",
+          "イヌリン"
+        ],
+        "zh": [
+          "膳食纤维",
+          "菊粉"
         ]
       }
     },
