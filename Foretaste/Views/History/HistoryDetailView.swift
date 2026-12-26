@@ -68,6 +68,7 @@ struct HistoryDetailView: View {
                     .confirmationDialog("Delete this scan?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                         Button("Delete", role: .destructive) {
                             context.delete(record)
+                            try? context.save()
                             dismiss()
                         }
                     }

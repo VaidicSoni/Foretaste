@@ -44,6 +44,7 @@ struct HistoryView: View {
                             .swipeActions {
                                 Button("Delete", systemImage: "trash", role: .destructive) {
                                     context.delete(record)
+                                    try? context.save()
                                 }
                             }
                         }
@@ -60,6 +61,13 @@ struct HistoryView: View {
                 if !records.isEmpty {
                     ToolbarItem(placement: .primaryAction) {
                         Button("Clear history", systemImage: "trash", role: .destructive) { confirmsClear = true }
+                            // Attached to the button (not the list) so the
+                            // question grows out of it as a bubble instead of
+                            // appearing in the middle of the screen.
+                            .confirmationDialog("Delete every saved scan?", isPresented: $confirmsClear,
+                                                titleVisibility: .visible) {
+                                Button("Delete all", role: .destructive, action: clearHistory)
+                            }
                     }
                 }
             }
@@ -70,17 +78,27 @@ struct HistoryView: View {
                     } description: {
                         Text(keepsHistory
                              ? "Foods you check appear here, so you can look back or check them again for someone else."
-                             : "Scan history is turned off in About.")
+                             : "Scan history is turned off in Settings.")
                     }
                 } else if filtered.isEmpty {
                     ContentUnavailableView.search(text: search)
                 }
             }
-            .confirmationDialog("Delete every saved scan?", isPresented: $confirmsClear, titleVisibility: .visible) {
-                Button("Delete all", role: .destructive) {
-                    try? context.delete(model: ScanRecord.self)
-                }
-            }
         }
+    }
+
+    /// Deletes every saved scan.
+    ///
+    /// Each record is deleted through the context rather than with a batch
+    /// `delete(model:)`: a batch delete goes straight to the store, so the
+    /// list's `@Query` never heard about it and nothing appeared to happen.
+    private func clearHistory() {
+        withAnimation {
+            for record in records {
+                context.delete(record)
+            }
+            try? context.save()
+        }
+        search = ""
     }
 }
