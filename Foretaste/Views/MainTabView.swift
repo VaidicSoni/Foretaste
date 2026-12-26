@@ -9,6 +9,8 @@ struct MainTabView: View {
     /// cover the verdicts.
     @State private var isShowingResult = false
     @State private var showsWhosEating = false
+    /// Starts true: the card is at the top of the Scan screen on launch.
+    @State private var isWhosEatingCardVisible = true
     /// Bumped to ask the Scan tab to open the camera (from Siri or Shortcuts).
     @State private var cameraRequest = 0
     private let router = AppRouter.shared
@@ -29,6 +31,7 @@ struct MainTabView: View {
                     startWithDemo: $startWithDemo,
                     isShowingResult: $isShowingResult,
                     showsWhosEating: $showsWhosEating,
+                    isWhosEatingCardVisible: $isWhosEatingCardVisible,
                     cameraRequest: cameraRequest
                 )
             }
@@ -46,7 +49,11 @@ struct MainTabView: View {
         // giving the content more room on iPhone.
         // iPad and Mac get a sidebar; iPhone keeps the bottom tab bar.
         .tabViewStyle(.sidebarAdaptable)
-        .tabViewBottomAccessory(isEnabled: selection == .scan && !isShowingResult && hasAnyone) {
+        // Only once the home screen's own "Who's eating?" card has scrolled
+        // out of view; showing both at once is redundant.
+        .tabViewBottomAccessory(
+            isEnabled: selection == .scan && !isShowingResult && hasAnyone && !isWhosEatingCardVisible
+        ) {
             HouseholdAccessory(people: app.table.people(from: household), summary: app.table.summary(household: household)) {
                 showsWhosEating = true
             }

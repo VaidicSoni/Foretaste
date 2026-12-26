@@ -13,6 +13,9 @@ struct ScanHomeView: View {
     @Binding var startWithDemo: Bool
     @Binding var isShowingResult: Bool
     @Binding var showsWhosEating: Bool
+    /// True while the "Who's eating?" card is on screen, so the tab bar's
+    /// floating copy stays hidden until the card scrolls away.
+    @Binding var isWhosEatingCardVisible: Bool
     var cameraRequest = 0
 
     @Environment(AppModel.self) private var app
@@ -36,10 +39,17 @@ struct ScanHomeView: View {
                     ScanHero()
 
                     VStack(alignment: .leading, spacing: 24) {
-                        if profiles.isEmpty && diners.isEmpty {
-                            emptyHousehold
-                        } else {
-                            whosEatingCard
+                        Group {
+                            if profiles.isEmpty && diners.isEmpty {
+                                emptyHousehold
+                            } else {
+                                whosEatingCard
+                            }
+                        }
+                        // Most of the card must be gone before the floating
+                        // copy slides in, so the two never show at once.
+                        .onScrollVisibilityChange(threshold: 0.3) { visible in
+                            withAnimation(.smooth) { isWhosEatingCardVisible = visible }
                         }
                         guidedDemoCard
                         samples
