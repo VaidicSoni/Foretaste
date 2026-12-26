@@ -24,16 +24,28 @@ nonisolated struct Nutrition: Codable, Hashable, Sendable {
 
     /// Per-serving amounts printed without a % Daily Value get one worked
     /// out from the FDA Daily Value, so every reading is judged the same way.
+    ///
+    /// A printed % that doesn't fit its amount is replaced too. On a curved
+    /// or small panel the % column can shift a row ("Includes 0g Added
+    /// Sugars" picking up protein's 36%), while the amount is printed right
+    /// next to its name and is far more reliable. 0 g can't be 36%.
     func withComputedDailyValues() -> Nutrition {
         guard basis == .perServing else { return self }
         var result = self
-        for index in result.amounts.indices where result.amounts[index].percentDailyValue == nil {
+        for index in result.amounts.indices {
             let reading = result.amounts[index]
-            if let amount = reading.amount, let dailyValue = reading.nutrient.dailyValue {
-                result.amounts[index].percentDailyValue = (amount / dailyValue * 100).rounded()
-            }
+            guard let amount = reading.amount, let dailyValue = reading.nutrient.dailyValue else { continue }
+            let expected = (amount / dailyValue * 100).rounded()
+            if let printed = reading.percentDailyValue, Self.fits(printed: printed, expected: expected) { continue }
+            result.amounts[index].percentDailyValue = expected
         }
         return result
+    }
+
+    /// Labels round both the amount and the %, so allow some slack: a few
+    /// points, or a quarter of the value for larger amounts.
+    static func fits(printed: Double, expected: Double) -> Bool {
+        abs(printed - expected) <= max(3, expected * 0.25)
     }
 
     static let unreadable = Nutrition(basis: .perServing, amounts: [])

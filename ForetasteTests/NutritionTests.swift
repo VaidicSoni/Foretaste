@@ -238,3 +238,32 @@ struct ScanInStepsTests {
         #expect(levels["dad"] == .ok, "\(result.assessment.verdicts.last?.findings.map(\.title) ?? [])")
     }
 }
+
+/// A real Kirkland Greek yogurt photo: the % column slipped a row, so
+/// "Includes 0g Added Sugars" was read with protein's 36%.
+@Suite("Nutrition sanity checks")
+struct NutritionSanityTests {
+    @Test func percentThatDoesNotFitItsAmountIsReplaced() {
+        let nutrition = Nutrition(basis: .perServing, amounts: [
+            NutrientAmount(nutrient: .addedSugars, amount: 0, percentDailyValue: 36),
+            NutrientAmount(nutrient: .protein, amount: 18, percentDailyValue: 36),
+            NutrientAmount(nutrient: .sodium, amount: 60, percentDailyValue: 3),
+        ]).withComputedDailyValues()
+        #expect(nutrition.amount(of: .addedSugars)?.percentDailyValue == 0)
+        #expect(nutrition.amount(of: .protein)?.percentDailyValue == 36)
+        #expect(nutrition.amount(of: .sodium)?.percentDailyValue == 3)
+
+        let diabetic = PersonProfile(name: "Rosa", conditions: ["diabetes"])
+        let food = ParsedFood(name: "Greek yogurt", ingredients: ["milk"], nutrition: nutrition)
+        let verdict = SafetyEngine(graph: TestSupport.graph)
+            .evaluate(food, for: [diabetic], ocr: OCRResult(plainText: "milk")).verdicts[0]
+        #expect(verdict.level == .ok)
+    }
+
+    @Test func onlyNutrientsToLimitAreEverHigh() {
+        #expect(Nutrient.sodium.isOneToLimit)
+        #expect(Nutrient.addedSugars.isOneToLimit)
+        #expect(!Nutrient.protein.isOneToLimit)
+        #expect(!Nutrient.calories.isOneToLimit)
+    }
+}

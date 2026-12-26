@@ -58,8 +58,8 @@ struct NutritionSection: View {
 
     private var footnote: String {
         var text = nutrition.basis == .perServing
-            ? "“High” means 20% of the Daily Value or more in one serving (FDA)."
-            : "“High” uses the UK per-100 g limits."
+            ? "“High” marks fat, sodium or sugars at 20% of the Daily Value or more in one serving (FDA)."
+            : "“High” marks fat, salt or sugars over the UK per-100 g limits."
         if nutrition.reader == .model {
             text += " Read with Apple Intelligence; every number was found in the panel's text."
         }
@@ -67,7 +67,7 @@ struct NutritionSection: View {
     }
 
     private func row(for reading: NutrientAmount) -> some View {
-        let isHigh = NutrientThresholds.isHigh(reading, basis: nutrition.basis)
+        let isHigh = reading.nutrient.isOneToLimit && NutrientThresholds.isHigh(reading, basis: nutrition.basis)
         let percent = reading.percentDailyValue.map { "\($0.formatted(.number.precision(.fractionLength(0))))%" }
         return HStack(alignment: .firstTextBaseline, spacing: 10) {
             Text(reading.isFromSalt ? "Sodium (from salt)" : reading.nutrient.title)

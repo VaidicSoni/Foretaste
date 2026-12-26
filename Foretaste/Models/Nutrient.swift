@@ -35,6 +35,17 @@ nonisolated enum Nutrient: String, Codable, CaseIterable, Hashable, Sendable {
         }
     }
 
+    /// Nutrients health guidance says to limit. Only these are ever marked
+    /// "High": lots of protein or fiber isn't a concern. Potassium is only
+    /// a concern for some people (kidney disease), so it's flagged on their
+    /// card by the engine rather than marked for everyone.
+    var isOneToLimit: Bool {
+        switch self {
+        case .totalFat, .saturatedFat, .sodium, .totalSugars, .addedSugars: true
+        default: false
+        }
+    }
+
     /// FDA Daily Value for adults and children 4 and over (21 CFR 101.9),
     /// used to work out "% Daily Value" when a label doesn't print it.
     /// Calories and total sugars have none.
