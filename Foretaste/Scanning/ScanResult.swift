@@ -8,6 +8,8 @@ nonisolated struct ScanResult: Identifiable, Hashable, Sendable {
         case appleIntelligence
         case textRecognition
         case dishGuess
+        /// One plain food recognized from the photo (an apple), checked as itself.
+        case wholeFood
         /// Typed or pasted by the person, so there's nothing to misread.
         case typed
 
@@ -16,6 +18,7 @@ nonisolated struct ScanResult: Identifiable, Hashable, Sendable {
             case .appleIntelligence: "Read with Apple Intelligence, checked against the label text"
             case .textRecognition: "Read with on-device text recognition"
             case .dishGuess: "No label found — typical ingredients for this food"
+            case .wholeFood: "A whole food, recognized from the photo"
             case .typed: "Typed in by you"
             }
         }
@@ -25,6 +28,7 @@ nonisolated struct ScanResult: Identifiable, Hashable, Sendable {
             case .appleIntelligence: "apple.intelligence"
             case .textRecognition: "text.viewfinder"
             case .dishGuess: "fork.knife"
+            case .wholeFood: "leaf"
             case .typed: "keyboard"
             }
         }

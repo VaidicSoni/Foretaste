@@ -14,7 +14,7 @@ No fixed timeline: build continuously toward a polished, finished product. MVP b
 ## Architecture: "the model reads, the code decides"
 - Foundation Models (image `Attachment` + tool calling + `@Generable`) ONLY extracts structured data and writes plain-language explanations.
 - A deterministic Swift `SafetyEngine` makes every verdict from ParsedFood + `PersonProfile`s + bundled `ingredient_graph.json`.
-- Levels: ok < unverified < caution < avoid. Low legibility (<0.7), unlabeled food, or model/OCR disagreement ⇒ at least unverified. Severe allergy + "may contain" ⇒ avoid.
+- Levels: ok < unverified < caution < avoid. Low legibility (<0.7), unlabeled food, or model/OCR disagreement ⇒ at least unverified. Exception: a single whole food that exactly matches a known concept (an apple, an egg) is checked as itself, since it has no hidden ingredients. Severe allergy + "may contain" ⇒ avoid.
 - Every ingredient the model returns must be fuzzy-matched in the Vision OCR text; unmatched items are flagged, not trusted. Unknown ingredients are listed as "Unrecognized".
 
 ## Project layout

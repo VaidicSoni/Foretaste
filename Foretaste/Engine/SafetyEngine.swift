@@ -14,6 +14,12 @@ nonisolated struct SafetyEngine: Sendable {
     let graph: IngredientGraph
 
     func evaluate(_ food: ParsedFood, for people: [PersonProfile], ocr: OCRResult) -> SafetyAssessment {
+        var food = food
+        // "Whole food" is only trusted for exactly one food Foretaste knows.
+        // Anything else ("apple, caramel") is mixed food and stays a guess.
+        if food.source == .wholeFood && !isSingleKnownFood(food) {
+            food.source = .unlabeledFood
+        }
         let crossCheck = LabelCrossCheck(ocr: ocr)
         let locator = HighlightLocator(ocr: ocr)
         let items = readItems(of: food, crossCheck: crossCheck)
@@ -32,7 +38,9 @@ nonisolated struct SafetyEngine: Sendable {
         let mustConfirm = food.reader == .model && food.source.isPrinted && crossCheck.hasText
         // Words printed on the pack are facts, even on the front: "Peanut
         // Butter Cups" contains peanut. Only unlabeled food and menus are guesses.
-        let ingredientStatement: LabelItem.Statement = food.source.isPrinted ? .ingredient : .likely
+        // A whole food is its own only ingredient: an apple is apple.
+        let ingredientStatement: LabelItem.Statement =
+            food.source.isPrinted || food.source == .wholeFood ? .ingredient : .likely
 
         var items: [LabelItem] = []
         for line in food.ingredients {
@@ -53,6 +61,15 @@ nonisolated struct SafetyEngine: Sendable {
             items += self.items(in: line, as: .mayContain, mustConfirm: mustConfirm, crossCheck: crossCheck)
         }
         return Self.removingRepeats(items)
+    }
+
+    private func isSingleKnownFood(_ food: ParsedFood) -> Bool {
+        let pieces = food.ingredients.flatMap(IngredientSplitter.split)
+        guard pieces.count == 1, let piece = pieces.first else { return false }
+        // The whole name must be the known food: "apple" yes, but not
+        // "dragon fruit", which only contains the word "fruit".
+        let matches = graph.matchesAllowingOCRSlips(in: piece)
+        return matches.count == 1 && matches.first?.alias == TextNormalizer.normalize(piece)
     }
 
     /// Labels (and the model) often say the same thing twice: an allergen in
@@ -163,6 +180,9 @@ nonisolated struct SafetyEngine: Sendable {
         case .unlabeledFood:
             notices.append(notice(.noLabel, "noLabel", "No ingredient label",
                                   "This food has no label, so its ingredients are a best guess. Ask before eating."))
+        case .wholeFood:
+            // Nothing hidden to warn about; the food itself is checked.
+            break
         case .menu:
             notices.append(notice(.noLabel, "menu", "Menu description",
                                   "Menus rarely list every ingredient. Ask the staff before ordering."))

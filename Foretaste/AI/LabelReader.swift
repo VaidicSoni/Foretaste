@@ -53,7 +53,7 @@ nonisolated struct LabelReader: Sendable {
             }
         } else {
             try await session.respond(generating: GeneratedLabel.self, options: options) {
-                "Read this food photo. If it has an ingredient list, copy each ingredient. If it is food with no label, list its usual ingredients."
+                "Read this food photo. If it has an ingredient list, copy each ingredient. If it is one whole food such as a fruit, vegetable or egg, just name it. If it is other food with no label, list its usual ingredients."
                 Attachment(image)
                 "Text recognized in the photo, for exact spelling:"
                 ocr.isEmpty ? "(no text found)" : recognizedText
@@ -70,6 +70,7 @@ nonisolated struct LabelReader: Sendable {
         let source: FoodSource = switch label.kind {
         case .packagedLabel: .packagedLabel
         case .unlabeledFood: .unlabeledFood
+        case .wholeFood: .wholeFood
         case .menu: .menu
         }
         return ParsedFood(

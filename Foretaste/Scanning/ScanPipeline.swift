@@ -97,6 +97,8 @@ nonisolated struct ScanPipeline: Sendable {
         }
 
         let assessment = SafetyEngine(graph: graph).evaluate(food, for: people, ocr: ocr)
+        // Checked after the engine, which only accepts a whole food it knows.
+        if assessment.food.source == .wholeFood { method = .wholeFood }
         return ScanResult(
             image: image, ocr: ocr, assessment: assessment, readMethod: method,
             frontImage: photos.front, nutritionImage: photos.nutrition, nutritionTableBox: table?.box
@@ -115,6 +117,24 @@ nonisolated struct ScanPipeline: Sendable {
         let rules = NutritionParser().parse(rows: table.rows)
         let model = useAI ? try? await nutritionReader.read(table, in: image) : nil
         return (rules.merged(with: model), table)
+    }
+
+    /// Concepts a photo can show on its own as a plain whole food.
+    private static let wholeFoodConcepts: Set<String> = ["fruit", "vegetables", "grapefruit", "egg"]
+
+    /// Without Apple Intelligence: Vision's classifier says "banana", which
+    /// is checked as a banana rather than guessed at. Only its top few
+    /// answers count, and dishes (an apple pie) were already matched first.
+    func wholeFood(from labels: [String]) -> ParsedFood? {
+        for label in labels.prefix(3) {
+            let text = label.replacingOccurrences(of: "_", with: " ")
+            let matches = graph.matches(in: text)
+            guard matches.count == 1, let match = matches.first,
+                  Self.wholeFoodConcepts.contains(match.conceptID)
+            else { continue }
+            return ParsedFood(name: text.capitalized, source: .wholeFood, ingredients: [text], reader: .rules)
+        }
+        return nil
     }
 
     private func recognize(_ image: CGImage?) async -> OCRResult? {
@@ -175,6 +195,7 @@ nonisolated struct ScanPipeline: Sendable {
         if let dish = dishes.dish(matchingClassifications: labels) {
             return dishes.parsedFood(for: dish)
         }
+        if let food = wholeFood(from: labels) { return food }
         // Nothing recognizable: no guesses, just an honest "unverified".
         return ParsedFood(name: "Unlabeled food", source: .unlabeledFood, ingredients: [], reader: .rules)
     }
