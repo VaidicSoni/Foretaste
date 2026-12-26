@@ -35,6 +35,11 @@ nonisolated struct ScanResult: Identifiable, Hashable, Sendable {
     var ocr: OCRResult
     var assessment: SafetyAssessment
     var readMethod: ReadMethod
+    /// Extra photos from a multi-photo scan.
+    var frontImage: CGImage?
+    var nutritionImage: CGImage?
+    /// Where the nutrition table is on `nutritionImage`, to outline it.
+    var nutritionTableBox: CGRect?
     var date = Date()
 
     // Each scan is unique, so identity is enough for navigation; comparing

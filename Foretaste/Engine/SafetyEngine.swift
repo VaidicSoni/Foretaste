@@ -19,7 +19,7 @@ nonisolated struct SafetyEngine: Sendable {
         let items = readItems(of: food, crossCheck: crossCheck)
         let notices = scanNotices(for: food, items: items, crossCheck: crossCheck, locator: locator)
         let verdicts = people.map { person in
-            verdict(for: person, items: items, notices: notices, locator: locator)
+            verdict(for: person, items: items, notices: notices, nutrition: food.nutrition, locator: locator)
         }
         return SafetyAssessment(food: food, verdicts: verdicts, items: items, notices: notices)
     }
@@ -210,6 +210,7 @@ nonisolated struct SafetyEngine: Sendable {
         for person: PersonProfile,
         items: [LabelItem],
         notices: [Finding],
+        nutrition: Nutrition?,
         locator: HighlightLocator
     ) -> PersonVerdict {
         var findings: [String: Finding] = [:]
@@ -248,6 +249,8 @@ nonisolated struct SafetyEngine: Sendable {
                 ))
             }
         }
+
+        nutritionFindings(for: person, nutrition: nutrition).forEach(record)
 
         for notice in notices {
             var located = notice
@@ -386,6 +389,47 @@ nonisolated struct SafetyEngine: Sendable {
             language: context.match.language,
             boxes: context.boxes
         )
+    }
+
+    // MARK: Nutrition panel
+
+    /// High amounts on a scanned nutrition panel, for people whose condition
+    /// makes them matter. Nothing here without a nutrition photo: an
+    /// ingredient list says nothing about how much sodium a food has.
+    private func nutritionFindings(for person: PersonProfile, nutrition: Nutrition?) -> [Finding] {
+        guard let nutrition else { return [] }
+        let rules = graph.data.nutrientRules.filter { person.conditions.contains($0.condition) }
+        guard !rules.isEmpty else { return [] }
+
+        guard nutrition.isReadable else {
+            let names = Set(rules.map(\.nutrient.title.localizedLowercase)).sorted()
+            let nutrients = names.formatted(.list(type: .and))
+            return [Finding(
+                id: "nutrition:unreadable", kind: .nutrition, level: .unverified,
+                title: "Nutrition panel hard to read",
+                reason: "The nutrition panel couldn't be read, so \(nutrients) \(names.count == 1 ? "wasn't" : "weren't") checked. Check the package yourself.",
+                source: nil, conceptID: nil, printedTerms: [], language: nil, boxes: []
+            )]
+        }
+
+        return rules.compactMap { rule in
+            // Total sugars only stand in when added sugars aren't printed
+            // (European panels); otherwise milk or fruit sugar would count.
+            if rule.nutrient == .totalSugars && nutrition.amount(of: .addedSugars) != nil { return nil }
+            guard let reading = nutrition.amount(of: rule.nutrient),
+                  NutrientThresholds.isHigh(reading, basis: nutrition.basis)
+            else { return nil }
+            let condition = graph.condition(rule.condition)?.name ?? rule.condition
+            return Finding(
+                id: "nutrition:\(rule.condition):\(rule.nutrient.rawValue)",
+                kind: .nutrition,
+                level: rule.level,
+                title: "High \(rule.nutrient.title.localizedLowercase) · \(condition)",
+                reason: "\(rule.reason) \(NutrientThresholds.describe(reading, basis: nutrition.basis))",
+                source: "\(rule.source); \(NutrientThresholds.source(for: nutrition.basis))",
+                conceptID: nil, printedTerms: [], language: nil, boxes: []
+            )
+        }
     }
 
     // MARK: Diets

@@ -1,8 +1,12 @@
 import CoreGraphics
 import Foundation
 
-/// Photo in, verdicts out:
+/// Photos in, verdicts out:
 /// OCR → (Apple Intelligence reader | rule-based parser | dish guess) → SafetyEngine.
+///
+/// A scan can have up to three photos: the ingredient list, the package
+/// front (for the name) and the nutrition panel. Each is read on its own,
+/// so no single model request has to fit several photos.
 ///
 /// Every step has an offline, no-AI path, so a scan always produces a result.
 nonisolated struct ScanPipeline: Sendable {
@@ -12,6 +16,8 @@ nonisolated struct ScanPipeline: Sendable {
     private let ocrService = OCRService()
     private let classifier = FoodClassifier()
     private let labelReader = LabelReader()
+    private let tableReader = NutritionTableReader()
+    private let nutritionReader = NutritionReader()
 
     /// Fewer letters than this and the photo is treated as food with no label.
     private static let unlabeledLetterThreshold = 25
@@ -27,14 +33,33 @@ nonisolated struct ScanPipeline: Sendable {
         useAI: Bool,
         dishHint: String? = nil
     ) async -> ScanResult {
-        let ocr = await ocrService.recognize(in: image)
-        let parsed = FallbackParser(graph: graph).parse(ocr)
+        await scan(ScanPhotos(ingredients: image), people: people, useAI: useAI, dishHint: dishHint)
+    }
+
+    @concurrent
+    func scan(
+        _ photos: ScanPhotos,
+        people: [PersonProfile],
+        useAI: Bool,
+        dishHint: String? = nil
+    ) async -> ScanResult {
+        let image = photos.ingredients
+        // Text recognition on every photo at once.
+        async let ingredientText = ocrService.recognize(in: image)
+        async let frontText = recognize(photos.front)
+        async let nutritionText = recognize(photos.nutrition)
+        let ocr = await ingredientText
+        let frontOCR = await frontText
+        let frontName = frontOCR.flatMap(FrontNameFinder.name(in:))
+
+        var parsed = FallbackParser(graph: graph).parse(ocr)
+        if let frontName { parsed.name = frontName }
         let letterCount = ocr.text.filter(\.isLetter).count
 
         var food: ParsedFood
         var method: ScanResult.ReadMethod
 
-        if useAI, var read = try? await labelReader.read(image, ocr: ocr) {
+        if useAI, var read = try? await labelReader.read(image, ocr: ocr, frontText: frontOCR?.text) {
             if !ocr.isEmpty {
                 // The model's own legibility score is a guess about itself;
                 // judge the photo by what OCR actually read instead.
@@ -63,8 +88,38 @@ nonisolated struct ScanPipeline: Sendable {
             method = .textRecognition
         }
 
+        var table: NutritionTable?
+        if let nutritionImage = photos.nutrition {
+            let lines = (await nutritionText)?.lines.map(\.text) ?? []
+            let read = await readNutrition(in: nutritionImage, fallbackLines: lines, useAI: useAI)
+            food.nutrition = read.nutrition
+            table = read.table
+        }
+
         let assessment = SafetyEngine(graph: graph).evaluate(food, for: people, ocr: ocr)
-        return ScanResult(image: image, ocr: ocr, assessment: assessment, readMethod: method)
+        return ScanResult(
+            image: image, ocr: ocr, assessment: assessment, readMethod: method,
+            frontImage: photos.front, nutritionImage: photos.nutrition, nutritionTableBox: table?.box
+        )
+    }
+
+    /// Vision finds the table; the rules read it; the model (if allowed)
+    /// reads the cropped table too, and only its amounts that are printed
+    /// in the table are used.
+    private func readNutrition(
+        in image: CGImage,
+        fallbackLines: [String],
+        useAI: Bool
+    ) async -> (nutrition: Nutrition, table: NutritionTable) {
+        let table = await tableReader.read(in: image, fallbackLines: fallbackLines)
+        let rules = NutritionParser().parse(rows: table.rows)
+        let model = useAI ? try? await nutritionReader.read(table, in: image) : nil
+        return (rules.merged(with: model), table)
+    }
+
+    private func recognize(_ image: CGImage?) async -> OCRResult? {
+        guard let image else { return nil }
+        return await ocrService.recognize(in: image)
     }
 
     /// Checks an ingredient list someone typed or pasted (no camera, a

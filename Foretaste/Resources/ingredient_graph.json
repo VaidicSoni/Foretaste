@@ -4832,12 +4832,17 @@
     {
       "id": "ckd",
       "name": "Chronic kidney disease",
-      "detail": "Watch phosphate and potassium additives"
+      "detail": "Watch phosphate and potassium additives, and high sodium or potassium"
     },
     {
       "id": "diabetes",
       "name": "Diabetes",
       "detail": "Flags added sugars to count in your plan"
+    },
+    {
+      "id": "hypertension",
+      "name": "High blood pressure",
+      "detail": "Flags foods high in sodium (scan the nutrition panel)"
     },
     {
       "id": "pku",
@@ -4923,6 +4928,43 @@
         "gelatin"
       ],
       "cautionReason": "Gelatin source isn't stated; it may be pork."
+    }
+  ],
+  "nutrientRules": [
+    {
+      "nutrient": "sodium",
+      "condition": "hypertension",
+      "level": "caution",
+      "reason": "High in sodium. Eating less sodium helps lower blood pressure.",
+      "source": "American Heart Association – How Sodium Affects Blood Pressure"
+    },
+    {
+      "nutrient": "sodium",
+      "condition": "ckd",
+      "level": "caution",
+      "reason": "High in sodium. People with kidney disease are usually advised to limit sodium.",
+      "source": "National Kidney Foundation – Sodium and Your CKD Diet"
+    },
+    {
+      "nutrient": "potassium",
+      "condition": "ckd",
+      "level": "caution",
+      "reason": "High in potassium, which may need limiting in kidney disease.",
+      "source": "National Kidney Foundation – Potassium and Your CKD Diet"
+    },
+    {
+      "nutrient": "addedSugars",
+      "condition": "diabetes",
+      "level": "caution",
+      "reason": "High in added sugars. Count it in your meal plan.",
+      "source": "American Diabetes Association – Standards of Care in Diabetes: limit added sugars"
+    },
+    {
+      "nutrient": "totalSugars",
+      "condition": "diabetes",
+      "level": "caution",
+      "reason": "High in sugars. Count it in your meal plan.",
+      "source": "American Diabetes Association – Standards of Care in Diabetes: limit added sugars"
     }
   ],
   "mayContainPhrases": {

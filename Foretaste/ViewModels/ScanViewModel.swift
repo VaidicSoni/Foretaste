@@ -39,6 +39,20 @@ final class ScanViewModel {
         result = scanned
     }
 
+    /// A scan in steps: ingredient list plus optional front and nutrition photos.
+    func scan(photos: ScanPhotos, people: [PersonProfile], app: AppModel) async {
+        guard !isScanning else { return }
+        isScanning = true
+        scanningImage = photos.ingredients
+        defer {
+            isScanning = false
+            scanningImage = nil
+        }
+        let scanned = await app.scan(photos, for: people)
+        resultUsedAI = app.isAIActive
+        result = scanned
+    }
+
     func scan(photo: UIImage, people: [PersonProfile], app: AppModel) async {
         guard let image = ImagePreparation.prepare(photo) else {
             errorMessage = "That photo couldn't be opened. Try another one."
@@ -86,6 +100,10 @@ final class ScanViewModel {
     }
 
     func scan(sample: DemoSample, people: [PersonProfile], app: AppModel) async {
+        if sample.nutritionArt != nil, let photos = sample.renderPhotos() {
+            await scan(photos: photos, people: people, app: app)
+            return
+        }
         guard let image = sample.renderImage() else {
             errorMessage = "The sample couldn't be drawn."
             return

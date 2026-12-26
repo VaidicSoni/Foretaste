@@ -27,6 +27,7 @@ struct ScanHomeView: View {
     @State private var photoItem: PhotosPickerItem?
     @State private var showsGuidedDemo = false
     @State private var showsTyping = false
+    @State private var showsSteps = false
 
     private var profiles: [PersonProfile] { people.map(\.profile) }
     /// Who this scan is for: the household as set in "Who's eating?", plus guests.
@@ -76,6 +77,7 @@ struct ScanHomeView: View {
                     photoItem: $photoItem,
                     isEnabled: !diners.isEmpty && !model.isScanning,
                     onCamera: { showsCamera = true },
+                    onSteps: { showsSteps = true },
                     onType: { showsTyping = true }
                 )
             }
@@ -95,6 +97,11 @@ struct ScanHomeView: View {
             .sheet(isPresented: $showsTyping) {
                 TypeIngredientsView { text, name in
                     model.check(typed: text, name: name, people: diners, app: app)
+                }
+            }
+            .sheet(isPresented: $showsSteps) {
+                MultiPhotoScanView { photos in
+                    Task { await model.scan(photos: photos, people: diners, app: app) }
                 }
             }
             .sheet(isPresented: $showsGuidedDemo) {

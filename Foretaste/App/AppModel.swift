@@ -54,4 +54,9 @@ final class AppModel {
     ) async -> ScanResult {
         await pipeline.scan(image, people: people, useAI: allowAI && isAIActive, dishHint: dishHint)
     }
+
+    /// Runs a scan in steps (ingredients plus optional front and nutrition photos).
+    func scan(_ photos: ScanPhotos, for people: [PersonProfile], allowAI: Bool = true) async -> ScanResult {
+        await pipeline.scan(photos, people: people, useAI: allowAI && isAIActive)
+    }
 }

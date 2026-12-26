@@ -9,6 +9,8 @@ nonisolated struct Finding: Hashable, Identifiable, Sendable {
         case medication
         case lifeStage
         case diet
+        /// A high amount on the nutrition panel that matters for a condition.
+        case nutrition
         /// An ingredient Foretaste doesn't know.
         case unrecognized
         /// The model reported an ingredient that isn't in the OCR text.

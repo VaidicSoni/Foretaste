@@ -8,6 +8,8 @@ nonisolated struct IngredientGraphData: Codable, Sendable {
     var conditions: [CatalogItem]
     var medications: [CatalogItem]
     var diets: [CatalogItem]
+    /// Condition rules that use the nutrition panel's numbers.
+    var nutrientRules: [NutrientRule]
     /// "may contain" style phrases by language code.
     var mayContainPhrases: [String: [String]]
     /// "contains" style phrases by language code.

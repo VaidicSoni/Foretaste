@@ -63,6 +63,10 @@ struct ResultView: View {
                     NoticesSection(notices: model.assessment.notices)
                 }
 
+                if !needsNutritionPanel.isEmpty {
+                    NutritionPanelHint(names: needsNutritionPanel)
+                }
+
                 if isSimple && !showsLabelDetails {
                     Button(isTyped ? "Show what was read" : "Show the photo and what was read", systemImage: "doc.text.magnifyingglass") {
                         withAnimation(.smooth) { showsLabelDetails = true }
@@ -127,6 +131,20 @@ struct ResultView: View {
         }
 
         LabelReadingSection(result: model.result, graph: app.graph)
+
+        if let nutrition = model.assessment.food.nutrition {
+            NutritionSection(nutrition: nutrition, image: model.result.nutritionImage,
+                             tableBox: model.result.nutritionTableBox)
+        }
+    }
+
+    /// People whose condition needs the nutrition panel, when none was scanned.
+    private var needsNutritionPanel: [String] {
+        guard model.assessment.food.nutrition == nil, !isTyped else { return [] }
+        let conditions = Set(app.graph.data.nutrientRules.map(\.condition))
+        return model.orderedVerdicts.map(\.person)
+            .filter { !conditions.isDisjoint(with: $0.conditions) }
+            .map(\.name)
     }
 
     private var header: some View {

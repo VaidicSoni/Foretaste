@@ -20,6 +20,8 @@ struct DemoSample: Identifiable, Hashable {
     let art: Art
     /// Dish id used when there's no label (see `common_dishes.json`).
     var dishHint: String?
+    /// A second photo, of the nutrition panel, for a scan in steps.
+    var nutritionArt: DemoNutritionArt?
 
     /// Renders the sample to an image for the scan pipeline.
     @MainActor
@@ -27,6 +29,19 @@ struct DemoSample: Identifiable, Hashable {
         let renderer = ImageRenderer(content: DemoSampleArtView(art: art))
         renderer.scale = 2
         return renderer.cgImage
+    }
+
+    /// Every photo of the sample: the label, plus the nutrition panel if it has one.
+    @MainActor
+    func renderPhotos() -> ScanPhotos? {
+        guard let label = renderImage() else { return nil }
+        var nutrition: CGImage?
+        if let nutritionArt {
+            let renderer = ImageRenderer(content: NutritionPanelArtView(art: nutritionArt))
+            renderer.scale = 2
+            nutrition = renderer.cgImage
+        }
+        return ScanPhotos(ingredients: label, nutrition: nutrition)
     }
 }
 
@@ -139,8 +154,40 @@ extension DemoSample {
         ))
     )
 
+    /// Two photos: the ingredient list and the nutrition panel, as a scan
+    /// in steps would take them.
+    static let tomatoSoup = DemoSample(
+        id: "tomato_soup",
+        title: "Tomato soup",
+        detail: "Two photos: ingredients and nutrition facts",
+        symbol: "chart.bar.doc.horizontal",
+        art: .label(DemoLabelArt(
+            brand: "Hearth & Field",
+            product: "TOMATO SOUP",
+            flavor: "Condensed",
+            bodyLines: [
+                "INGREDIENTS: Tomato puree (water, tomato paste), high fructose corn syrup, wheat flour, salt, potassium chloride, citric acid, natural flavoring."
+            ],
+            footer: "Net Wt 10.75 oz (305 g)",
+            tint: Color(red: 0.72, green: 0.16, blue: 0.12)
+        )),
+        nutritionArt: DemoNutritionArt(
+            servingSize: "1/2 cup (120mL)",
+            calories: "90",
+            rows: [
+                .init(name: "Total Fat", amount: "0g", percent: "0%"),
+                .init(name: "Sodium", amount: "890mg", percent: "39%"),
+                .init(name: "Total Carbohydrate", amount: "20g", percent: "7%"),
+                .init(name: "Total Sugars", amount: "12g", percent: "", isIndented: true),
+                .init(name: "Includes 10g Added Sugars", amount: "", percent: "20%", isIndented: true),
+                .init(name: "Protein", amount: "2g", percent: ""),
+                .init(name: "Potassium", amount: "310mg", percent: "6%")
+            ]
+        )
+    )
+
     /// Every bundled sample, in the order shown in the picker.
     static let all: [DemoSample] = [
-        peanutShortbread, kaleChips, bakeryCookie, hazelnutChocolate, riceCrackers, grapefruitSoda
+        peanutShortbread, kaleChips, bakeryCookie, hazelnutChocolate, riceCrackers, grapefruitSoda, tomatoSoup
     ]
 }
