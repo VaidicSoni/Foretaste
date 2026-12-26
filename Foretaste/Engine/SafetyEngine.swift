@@ -102,7 +102,7 @@ nonisolated struct SafetyEngine: Sendable {
                 current = .mayContain
             }
 
-            let matches = graph.matches(in: piece)
+            let matches = graph.matchesAllowingOCRSlips(in: piece)
 
             // Skip glue that isn't an ingredient: "Ingredients", "Contains",
             // "contains 2% or less of", "For allergens see ingredients in bold".

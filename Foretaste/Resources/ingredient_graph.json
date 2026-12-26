@@ -4687,6 +4687,76 @@
       }
     },
     {
+      "id": "cultures",
+      "name": "Live cultures",
+      "kind": "common",
+      "aliases": {
+        "en": [
+          "live and active cultures",
+          "live cultures",
+          "active cultures",
+          "cultures",
+          "culture",
+          "yogurt cultures",
+          "bacterial cultures",
+          "probiotic cultures",
+          "probiotics",
+          "lactic cultures",
+          "lactic acid bacteria",
+          "streptococcus thermophilus",
+          "s thermophilus",
+          "lactobacillus bulgaricus",
+          "l bulgaricus",
+          "lactobacillus delbrueckii subsp bulgaricus",
+          "lactobacillus acidophilus",
+          "l acidophilus",
+          "acidophilus",
+          "bifidobacteria",
+          "bifidobacterium",
+          "bifidobacterium lactis",
+          "bifidobacterium bifidum",
+          "b lactis",
+          "b bifidum",
+          "bifidus",
+          "lactobacillus casei",
+          "l casei",
+          "lactobacillus paracasei",
+          "l paracasei",
+          "lactobacillus rhamnosus",
+          "l rhamnosus",
+          "lactobacillus reuteri",
+          "l reuteri",
+          "lactobacillus plantarum",
+          "l plantarum",
+          "lactobacillus",
+          "lactococcus lactis",
+          "bacillus coagulans"
+        ],
+        "fr": [
+          "ferments lactiques",
+          "ferments",
+          "cultures vivantes"
+        ],
+        "es": [
+          "cultivos",
+          "cultivos lácticos",
+          "fermentos lácticos",
+          "cultivos vivos"
+        ],
+        "de": [
+          "*joghurtkulturen",
+          "kulturen",
+          "bakterienkulturen"
+        ],
+        "it": [
+          "fermenti lattici",
+          "fermenti lattici vivi",
+          "fermenti"
+        ]
+      },
+      "notes": "Bacteria that ferment yogurt and kefir. Not an allergen on their own; the milk they grow in is listed separately."
+    },
+    {
       "id": "free_from_claim",
       "name": "Free-from claim",
       "kind": "common",

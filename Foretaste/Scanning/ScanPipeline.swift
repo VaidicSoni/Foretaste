@@ -46,6 +46,7 @@ nonisolated struct ScanPipeline: Sendable {
                     read.source = .packageFront
                 }
             }
+            read.name = Self.productName(read.name, ingredients: read.ingredients, fallback: parsed.name)
             food = read
             method = .appleIntelligence
             // If the model missed an ingredient list the rules found, keep
@@ -92,6 +93,21 @@ nonisolated struct ScanPipeline: Sendable {
         text.split(separator: /\.\s+|\n+/)
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
+    }
+
+    /// The model sometimes names a back-of-pack photo after its first
+    /// ingredient ("Organic pasteurized nonfat milk" for a yogurt). A title
+    /// that's really an ingredient misleads, so fall back to the OCR's
+    /// headline, or a neutral title if that's an ingredient too.
+    static func productName(_ name: String, ingredients: [String], fallback: String) -> String {
+        let listed = Set(ingredients.flatMap(IngredientSplitter.split).map(TextNormalizer.normalize))
+        func isIngredient(_ text: String) -> Bool {
+            let normalized = TextNormalizer.normalize(text)
+            return normalized.isEmpty || listed.contains(normalized)
+        }
+        if !isIngredient(name) { return name }
+        if !isIngredient(fallback) { return fallback }
+        return "Scanned label"
     }
 
     private func guessDish(in image: CGImage, hint: String?) async -> ParsedFood {

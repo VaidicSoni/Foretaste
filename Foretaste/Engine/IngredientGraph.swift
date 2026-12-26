@@ -137,6 +137,41 @@ nonisolated struct IngredientGraph: Sendable {
         return found.sorted { $0.offset < $1.offset }
     }
 
+    /// `matches(in:)`, falling back to a near-miss when nothing matches exactly.
+    ///
+    /// Camera OCR often drops or swaps one letter ("LVE AND ACTIVE CULTURES",
+    /// "L PARACASEL"). When a whole ingredient is one or two letters away from
+    /// a known alias, it's almost certainly that ingredient, and calling it
+    /// "Unrecognized" only hides what's really there.
+    func matchesAllowingOCRSlips(in text: String) -> [ConceptMatch] {
+        let exact = matches(in: text)
+        guard exact.isEmpty else { return exact }
+        return closeMatch(for: text).map { [$0] } ?? []
+    }
+
+    /// The alias closest to the whole of `text`, if it's within a small edit
+    /// distance. Short words need an exact match: "oat" vs "eat" is not a slip.
+    private func closeMatch(for text: String) -> ConceptMatch? {
+        let normalized = TextNormalizer.normalize(text)
+        // Spaceless scripts are matched as substrings already; a one-character
+        // change there is a different word, not a slip.
+        guard normalized.count >= 6, !TextNormalizer.isSpaceless(normalized) else { return nil }
+        let allowed = normalized.count >= 12 ? 2 : 1
+
+        var best: (entry: AliasEntry, distance: Int)?
+        for entry in aliasesByLength where !entry.matchesInsideWords
+            && abs(entry.key.count - normalized.count) <= allowed
+            && entry.key.count >= 6 {
+            let distance = LabelCrossCheck.editDistance(normalized, entry.key)
+            if distance <= allowed, distance < (best?.distance ?? .max) {
+                best = (entry, distance)
+            }
+        }
+        return best.map {
+            ConceptMatch(conceptID: $0.entry.conceptID, alias: $0.entry.key, language: $0.entry.language, offset: 0)
+        }
+    }
+
     // MARK: - Label phrases
 
     /// Normalized "may contain" phrases in every language, longest first.

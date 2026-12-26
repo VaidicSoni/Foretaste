@@ -7,7 +7,7 @@ import FoundationModels
 /// it sees. `LabelReader` converts this into a `ParsedFood` for the engine.
 @Generable
 nonisolated struct GeneratedLabel {
-    @Guide(description: "Product or dish name as printed, or a short best guess")
+    @Guide(description: "The product's brand and name from the package, like 'Kirkland Signature Greek Yogurt', or the dish name. Never an ingredient. If no name is visible, a short description such as 'Greek yogurt'.")
     var name: String
 
     @Guide(description: "What the photo shows")

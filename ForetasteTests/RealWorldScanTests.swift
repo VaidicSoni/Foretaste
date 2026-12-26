@@ -94,6 +94,44 @@ struct RealWorldScanTests {
         #expect(!noticeIDs(assessment).contains("lowLegibility"))
     }
 
+    /// A Greek yogurt label as an iPhone actually read it, OCR slips included
+    /// ("LVE", "PARACASEL").
+    @Test func greekYogurtCulturesAreRecognized() throws {
+        let ocr = OCRResult(plainText: """
+            INGREDIENTS: ORGANIC PASTEURIZED GRADE A NONFAT MILK,
+            LVE AND ACTIVE CULTURES (S. THERMOPHILUS, L. BULGARICUS,
+            L. ACIDOPHILUS, BIFIDOBACTERIA, L PARACASEL).
+            """, confidence: 0.5)
+        let food = parser.parse(ocr)
+        let milkAllergy = PersonProfile(id: "sam", name: "Sam",
+                                        allergies: [AllergyEntry(conceptID: "milk", severity: .avoid)])
+        let assessment = engine.evaluate(food, for: [peanutAllergy, milkAllergy], ocr: ocr)
+        let unrecognized = assessment.items.filter { !$0.isRecognized }.map(\.text)
+        #expect(unrecognized.isEmpty, "Unrecognized: \(unrecognized)")
+
+        let maya = try #require(assessment.verdicts.first { $0.person.id == "maya" })
+        let sam = try #require(assessment.verdicts.first { $0.person.id == "sam" })
+        #expect(maya.level == .ok)
+        #expect(sam.level == .avoid)
+    }
+
+    @Test func oneLetterSlipsOnlyForLongerWords() {
+        let graph = TestSupport.graph
+        #expect(graph.matchesAllowingOCRSlips(in: "PARACASEL").isEmpty)  // no alias "paracasei" alone
+        #expect(graph.matchesAllowingOCRSlips(in: "L PARACASEL").first?.conceptID == "cultures")
+        #expect(graph.matchesAllowingOCRSlips(in: "quinzonite").isEmpty)
+        // Short words must match exactly: "eat" is not "oat".
+        #expect(graph.matchesAllowingOCRSlips(in: "eat").isEmpty)
+    }
+
+    @Test func ingredientIsNeverUsedAsTheProductName() {
+        let ingredients = ["ORGANIC PASTEURIZED GRADE A NONFAT MILK", "LIVE AND ACTIVE CULTURES"]
+        #expect(ScanPipeline.productName("ORGANIC PASTEURIZED GRADE A NONFAT MILK",
+                                         ingredients: ingredients, fallback: "Greek Yogurt") == "Greek Yogurt")
+        #expect(ScanPipeline.productName("Kirkland Greek Yogurt", ingredients: ingredients,
+                                         fallback: "x") == "Kirkland Greek Yogurt")
+    }
+
     // MARK: Package fronts
 
     @Test func packageFrontAsksForTheIngredientList() throws {
