@@ -132,6 +132,29 @@ struct RealWorldScanTests {
                                          fallback: "x") == "Kirkland Greek Yogurt")
     }
 
+    /// A one-ingredient product is rightly named after its ingredient, and
+    /// "Product of India" is never a name.
+    @Test func singleIngredientProductKeepsItsName() {
+        #expect(ScanPipeline.productName("Ghee", ingredients: ["Ghee"], fallback: "PRODUCT OF INDIA") == "Ghee")
+        #expect(ScanPipeline.productName("PRODUCT OF INDIA", ingredients: ["ghee"],
+                                         fallback: "PRODUCT OF INDIA") == "Scanned label")
+    }
+
+    @Test func originLineIsNotTheProductNameWithoutAI() {
+        let food = parser.parse(OCRResult(plainText: """
+            PRODUCT OF INDIA
+            INGREDIENTS: GHEE (CLARIFIED BUTTER)
+            """))
+        #expect(food.name != "PRODUCT OF INDIA")
+        #expect(FallbackParser.isBoilerplate("Product of India"))
+        #expect(!FallbackParser.isBoilerplate("Pure Desi Ghee"))
+    }
+
+    @Test func singleIngredientNamesTheProductWithoutAI() {
+        let food = parser.parse(OCRResult(plainText: "PRODUCT OF INDIA\nINGREDIENTS: GHEE"))
+        #expect(food.name == "GHEE")
+    }
+
     // MARK: Package fronts
 
     @Test func packageFrontAsksForTheIngredientList() throws {

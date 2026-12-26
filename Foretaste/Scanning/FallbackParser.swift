@@ -68,7 +68,7 @@ nonisolated struct FallbackParser: Sendable {
 
         let joined = Self.joinWrapped(ingredientText)
         return ParsedFood(
-            name: productName(from: ocr, before: headerIndex),
+            name: productName(from: ocr, before: headerIndex, ingredients: joined),
             source: source,
             ingredients: joined.isEmpty ? [] : [joined],
             containsStatement: contains,
@@ -191,12 +191,36 @@ nonisolated struct FallbackParser: Sendable {
         return parts.count > 1 ? String(parts[1]) : ""
     }
 
-    /// The product name is usually the biggest text above the ingredient list.
-    private func productName(from ocr: OCRResult, before headerIndex: Int?) -> String {
+    /// The product name is usually the biggest text above the ingredient list,
+    /// skipping origin, weight and company lines ("PRODUCT OF INDIA").
+    private func productName(from ocr: OCRResult, before headerIndex: Int?, ingredients: String) -> String {
         let candidates = ocr.lines.prefix(headerIndex ?? min(3, ocr.lines.count))
-            .filter { $0.text.contains { $0.isLetter } }
-        let tallest = candidates.max { $0.box.height < $1.box.height }
-        return tallest?.text.trimmingCharacters(in: .whitespaces) ?? "Scanned label"
+            .filter { $0.text.contains { $0.isLetter } && !Self.isBoilerplate($0.text) }
+        if let tallest = candidates.max(by: { $0.box.height < $1.box.height }) {
+            return tallest.text.trimmingCharacters(in: .whitespaces)
+        }
+        // A one-ingredient product is named by it: "INGREDIENTS: GHEE" → "GHEE".
+        let pieces = IngredientSplitter.split(ingredients)
+        if pieces.count == 1, let only = pieces.first { return only }
+        return "Scanned label"
+    }
+
+    /// Packaging text that's never the product's name.
+    private static let boilerplatePhrases: [String] = [
+        "product of", "produce of", "made in", "produced in", "packed in", "packed by", "manufactured",
+        "distributed", "imported", "marketed by", "net wt", "net weight", "net content", "nutrition",
+        "serving", "calories", "keep refrigerated", "store in", "best before", "best by", "use by",
+        "www", "com", "barcode", "produit de", "fabrique en", "hecho en", "producto de", "hergestellt",
+        "prodotto in", "原産国", "製造者", "原产地", "生产商"
+    ].map(TextNormalizer.normalize)
+
+    static func isBoilerplate(_ line: String) -> Bool {
+        let normalized = TextNormalizer.normalize(line)
+        return boilerplatePhrases.contains { phrase in
+            TextNormalizer.isSpaceless(phrase)
+                ? normalized.contains(phrase)
+                : (" " + normalized + " ").contains(" " + phrase + " ")
+        }
     }
 
     static func language(of text: String) -> String {

@@ -96,17 +96,19 @@ nonisolated struct ScanPipeline: Sendable {
     }
 
     /// The model sometimes names a back-of-pack photo after its first
-    /// ingredient ("Organic pasteurized nonfat milk" for a yogurt). A title
-    /// that's really an ingredient misleads, so fall back to the OCR's
-    /// headline, or a neutral title if that's an ingredient too.
+    /// ingredient ("Organic pasteurized nonfat milk" for a yogurt). That's
+    /// only a mistake when there are other ingredients: a one-ingredient
+    /// product (ghee, honey, olive oil) is rightly named after it. Origin and
+    /// company lines ("Product of India") are never names either.
     static func productName(_ name: String, ingredients: [String], fallback: String) -> String {
-        let listed = Set(ingredients.flatMap(IngredientSplitter.split).map(TextNormalizer.normalize))
-        func isIngredient(_ text: String) -> Bool {
+        let pieces = ingredients.flatMap(IngredientSplitter.split).map(TextNormalizer.normalize)
+        func isUsable(_ text: String) -> Bool {
             let normalized = TextNormalizer.normalize(text)
-            return normalized.isEmpty || listed.contains(normalized)
+            guard !normalized.isEmpty, !FallbackParser.isBoilerplate(text) else { return false }
+            return pieces.count < 2 || !pieces.contains(normalized)
         }
-        if !isIngredient(name) { return name }
-        if !isIngredient(fallback) { return fallback }
+        if isUsable(name) { return name }
+        if isUsable(fallback) { return fallback }
         return "Scanned label"
     }
 
