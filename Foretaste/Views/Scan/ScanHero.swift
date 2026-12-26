@@ -14,7 +14,6 @@ struct ScanHero: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Know before you bite.")
                     .font(.largeTitle.weight(.bold))
-                    .fontDesign(.rounded)
                     .fixedSize(horizontal: false, vertical: true)
                 Text("Point at a food label, or at food with no label at all.")
                     .font(.body.weight(.medium))

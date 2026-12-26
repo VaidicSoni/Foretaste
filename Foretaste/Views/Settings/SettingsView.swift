@@ -81,6 +81,7 @@ struct SettingsView: View {
                         .padding(.top, 12)
                 }
             }
+            .themedListBackground()
             .navigationTitle("Settings")
             .onAppear { app.refreshAvailability() }
             .confirmationDialog("Replace your household with the demo family?", isPresented: $confirmsDemo, titleVisibility: .visible) {

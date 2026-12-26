@@ -95,6 +95,7 @@ struct WhosEatingView: View {
                     }
                 }
             }
+            .themedListBackground()
             .navigationTitle("Who's eating?")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

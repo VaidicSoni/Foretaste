@@ -63,6 +63,6 @@ struct DisclaimerFooter: View {
         .foregroundStyle(.secondary)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
-        .background(.regularMaterial, in: .rect(cornerRadius: 20))
+        .themedCard(cornerRadius: 20)
     }
 }

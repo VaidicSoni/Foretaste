@@ -25,7 +25,6 @@ struct OnboardingPage: View {
                 }
                 Text(title)
                     .font(.largeTitle.weight(.bold))
-                    .fontDesign(.rounded)
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
                 Text(text)

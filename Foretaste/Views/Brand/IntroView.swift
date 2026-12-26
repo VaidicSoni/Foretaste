@@ -26,6 +26,7 @@ struct IntroView: View {
                 VStack(spacing: 8) {
                     Text("Foretaste")
                         .font(.largeTitle.weight(.heavy))
+                        // The wordmark is the brand, so it stays rounded in every theme.
                         .fontDesign(.rounded)
                     Text("Know before you bite.")
                         .font(.title3.weight(.medium))

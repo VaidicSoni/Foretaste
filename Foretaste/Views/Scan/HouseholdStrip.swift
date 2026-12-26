@@ -14,7 +14,7 @@ struct HouseholdStrip: View {
                     }
                     .padding(.horizontal, 12)
                     .padding(.vertical, 7)
-                    .background(.regularMaterial, in: .capsule)
+                    .themedCard(Capsule())
                 }
             }
         }

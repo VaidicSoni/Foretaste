@@ -134,7 +134,6 @@ struct ResultView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(model.foodName)
                     .font(.largeTitle.weight(.bold))
-                    .fontDesign(.rounded)
                     .lineLimit(3)
                 Label(model.result.readMethod.title, systemImage: model.result.readMethod.symbolName)
                     .font(.footnote)
@@ -152,7 +151,6 @@ struct ResultView: View {
     private func sectionTitle(_ title: String) -> some View {
         Text(title)
             .font(.title3.weight(.bold))
-            .fontDesign(.rounded)
             .accessibilityAddTraits(.isHeader)
     }
 

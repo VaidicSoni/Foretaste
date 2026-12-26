@@ -36,7 +36,7 @@ struct LabelReadingSection: View {
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial, in: .rect(cornerRadius: 28))
+        .themedCard(cornerRadius: 28)
     }
 
     private func row(for item: LabelItem) -> some View {

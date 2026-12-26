@@ -50,6 +50,7 @@ struct HistoryView: View {
                     }
                 }
             }
+            .themedListBackground()
             .navigationTitle("History")
             .navigationDestination(for: ScanRecord.self) { record in
                 HistoryDetailView(record: record)

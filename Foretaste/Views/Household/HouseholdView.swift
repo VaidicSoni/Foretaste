@@ -34,6 +34,7 @@ struct HouseholdView: View {
                     Button("Load the demo family", systemImage: "person.3") { confirmsDemo = true }
                 }
             }
+            .themedListBackground()
             .navigationTitle("Household")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {

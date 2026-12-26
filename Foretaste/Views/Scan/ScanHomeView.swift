@@ -137,7 +137,7 @@ struct ScanHomeView: View {
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial, in: .rect(cornerRadius: 24))
+        .themedCard(cornerRadius: 24)
     }
 
     /// Who the next scan is for, and a way to change it.
@@ -166,7 +166,7 @@ struct ScanHomeView: View {
                     .foregroundStyle(.tint)
             }
             .padding()
-            .background(.regularMaterial, in: .rect(cornerRadius: 24))
+            .themedCard(cornerRadius: 24)
             .contentShape(.rect(cornerRadius: 24))
         }
         .buttonStyle(.plain)
@@ -202,7 +202,7 @@ struct ScanHomeView: View {
                     .accessibilityHidden(true)
             }
             .padding()
-            .background(.regularMaterial, in: .rect(cornerRadius: 24))
+            .themedCard(cornerRadius: 24)
             .contentShape(.rect(cornerRadius: 24))
         }
         .buttonStyle(.plain)
@@ -212,7 +212,6 @@ struct ScanHomeView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Try a sample")
                 .font(.title2.weight(.bold))
-                .fontDesign(.rounded)
                 .accessibilityAddTraits(.isHeader)
             if diners.isEmpty {
                 Text("No one added yet, so a sample loads the demo family first.")

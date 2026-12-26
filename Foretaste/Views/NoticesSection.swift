@@ -23,7 +23,7 @@ struct NoticesSection: View {
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial, in: .rect(cornerRadius: 24))
+        .themedCard(cornerRadius: 24)
         .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(.yellow.opacity(0.5), lineWidth: 1.5))
     }
 }

@@ -12,6 +12,8 @@ struct Theme: Equatable {
     /// Three colours blended into the drifting background field.
     let field: [Color]
     let fontDesign: Font.Design
+    /// The pot mascot's colours, so the logo follows the theme too.
+    let mascot: MascotPalette
 
     static let `default` = ThemeChoice.garden.theme
 }
@@ -37,19 +39,21 @@ nonisolated enum ThemeChoice: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .garden:
             Theme(choice: self, accent: Color(light: 0x1F8A4C, dark: 0x4CD68A),
-                  field: [.green, .mint, .yellow], fontDesign: .rounded)
+                  field: [.green, .mint, .yellow], fontDesign: .rounded, mascot: .garden)
         case .citrus:
             Theme(choice: self, accent: Color(light: 0xC25E00, dark: 0xFFA947),
-                  field: [.orange, .yellow, .pink], fontDesign: .rounded)
+                  field: [.orange, .yellow, .pink], fontDesign: .rounded, mascot: .citrus)
         case .ocean:
             Theme(choice: self, accent: Color(light: 0x0A6FC2, dark: 0x5AB8FF),
-                  field: [.blue, .teal, .cyan], fontDesign: .rounded)
+                  // Plain system type: crisper and calmer than the rounded themes.
+                  field: [.blue, .teal, .cyan], fontDesign: .default, mascot: .ocean)
         case .berry:
-            Theme(choice: self, accent: Color(light: 0xA2337A, dark: 0xF57FC8),
-                  field: [.pink, .purple, .orange], fontDesign: .rounded)
+            Theme(choice: self, accent: Color(light: 0xA2337A, dark: 0xD983B5),
+                  // Serif (New York) gives Berry a warmer, cookbook feel.
+                  field: [.pink, .purple, .orange], fontDesign: .serif, mascot: .berry)
         case .graphite:
             Theme(choice: self, accent: Color(light: 0x3A3A3C, dark: 0xD1D1D6),
-                  field: [.gray, .secondary, .gray], fontDesign: .default)
+                  field: [.gray, .secondary, .gray], fontDesign: .default, mascot: .graphite)
         }
     }
 }

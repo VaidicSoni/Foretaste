@@ -42,8 +42,8 @@ struct SampleTile: View {
             }
             .padding(12)
         }
-        .background(.regularMaterial)
         .clipShape(.rect(cornerRadius: 20))
+        .themedCard(cornerRadius: 20)
         .contentShape(.rect(cornerRadius: 20))
         .task { if thumbnail == nil { thumbnail = sample.renderImage() } }
         .accessibilityElement(children: .ignore)

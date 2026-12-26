@@ -8,6 +8,11 @@ struct PeekLogo: View {
     var lidOpen: Double = 1
     /// 1 = eyes open, 0 = mid-blink.
     var eyesOpen: Double = 1
+    /// Overrides the theme's colours, e.g. to preview another theme in Settings.
+    var palette: MascotPalette?
+
+    @Environment(\.theme) private var theme
+    private var colors: MascotPalette { palette ?? theme.mascot }
 
     var body: some View {
         // Drawn on a 1024-point canvas, then scaled to fit.
@@ -42,9 +47,9 @@ struct PeekLogo: View {
             handle(x: 104)
             handle(x: 800)
             PotShape()
-                .fill(LinearGradient(colors: [Color(hex: 0x43D683), Color(hex: 0x138048)], startPoint: .top, endPoint: .bottom))
+                .fill(LinearGradient(colors: [Color(hex: colors.potTop), Color(hex: colors.potBottom)], startPoint: .top, endPoint: .bottom))
             RoundedRectangle(cornerRadius: 22)
-                .fill(Color(hex: 0x0F6F3B))
+                .fill(Color(hex: colors.rim))
                 .frame(width: 704, height: 44)
                 .offset(x: 160, y: 560)
             PotShineShape()
@@ -61,15 +66,15 @@ struct PeekLogo: View {
     private var lid: some View {
         ZStack(alignment: .topLeading) {
             LidShape()
-                .fill(LinearGradient(colors: [Color(hex: 0x7BEBAA), Color(hex: 0x26A060)], startPoint: .top, endPoint: .bottom))
+                .fill(LinearGradient(colors: [Color(hex: colors.lidTop), Color(hex: colors.lidBottom)], startPoint: .top, endPoint: .bottom))
             LidShineShape()
                 .stroke(.white.opacity(0.55), style: StrokeStyle(lineWidth: 20, lineCap: .round))
             RoundedRectangle(cornerRadius: 20)
-                .fill(Color(hex: 0x1E8E52))
+                .fill(Color(hex: colors.lidRim))
                 .frame(width: 728, height: 40)
                 .offset(x: 148, y: 528)
             RoundedRectangle(cornerRadius: 26)
-                .fill(Color(hex: 0x0F6F3B))
+                .fill(Color(hex: colors.rim))
                 .frame(width: 100, height: 58)
                 .offset(x: 462, y: 368)
         }
@@ -89,7 +94,7 @@ struct PeekLogo: View {
 
     private func handle(x: CGFloat) -> some View {
         RoundedRectangle(cornerRadius: 28)
-            .fill(Color(hex: 0x11683A))
+            .fill(Color(hex: colors.handle))
             .frame(width: 120, height: 56)
             .offset(x: x, y: 622)
     }

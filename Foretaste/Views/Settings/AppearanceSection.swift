@@ -41,21 +41,27 @@ struct AppearanceSection: View {
             withAnimation(.smooth) { themeChoice = choice }
         } label: {
             VStack(spacing: 6) {
+                // Each theme previewed with its own pot and type style, so
+                // the choice shows what actually changes.
                 Circle()
-                    .fill(
-                        AngularGradient(colors: [theme.accent] + theme.field + [theme.accent], center: .center)
-                    )
-                    .frame(width: 48, height: 48)
+                    .fill(theme.accent.opacity(0.16))
+                    .frame(width: 56, height: 56)
                     .overlay {
+                        PeekLogo(palette: theme.mascot)
+                            .padding(6)
+                    }
+                    .overlay(alignment: .bottomTrailing) {
                         if isSelected {
-                            Image(systemName: "checkmark")
-                                .font(.headline.weight(.bold))
-                                .foregroundStyle(.white)
-                                .shadow(radius: 2)
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.title3)
+                                .symbolRenderingMode(.palette)
+                                .foregroundStyle(.white, theme.accent)
+                                .offset(x: 4, y: 4)
                         }
                     }
                     .overlay(Circle().strokeBorder(isSelected ? theme.accent : .clear, lineWidth: 3).padding(-5))
                 Text(choice.title)
+                    .fontDesign(theme.fontDesign)
                     .font(.caption.weight(isSelected ? .semibold : .regular))
                     .foregroundStyle(isSelected ? .primary : .secondary)
             }

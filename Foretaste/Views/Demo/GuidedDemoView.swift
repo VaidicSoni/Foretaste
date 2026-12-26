@@ -21,7 +21,6 @@ struct GuidedDemoView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(model.step.title)
                             .font(.largeTitle.weight(.bold))
-                            .fontDesign(.rounded)
                             .accessibilityAddTraits(.isHeader)
                         Text(model.step.story)
                             .font(.title3)
